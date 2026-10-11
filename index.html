@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ahmad Brothers — Accounts Software Developers | Sialkot, Pakistan</title>
+  <meta name="description" content="Ahmad Brothers is a software development company in Sialkot, Pakistan, specialising in accounting software for growing businesses." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- ===================== HEADER ===================== -->
+  <header class="site-header" id="top">
+    
+    <div class="container header-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark">AB</span>
+        <span class="brand-text">
+          <strong>Ahmad Brothers</strong>
+        </span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Main navigation">
+        <a href="#products">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <rect x="3" y="3" width="7.5" height="7.5" rx="1.6" />
+              <rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6" />
+              <rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6" />
+              <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.6" />
+            </svg>
+          </span>
+          <span>Products</span>
+        </a>
+
+        <a href="#team">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <path d="M15.5 20v-1.4a4.2 4.2 0 0 0-4.2-4.2H7.2A4.2 4.2 0 0 0 3 18.6V20" />
+              <circle cx="9.25" cy="7" r="3.4" />
+              <path d="M21.4 20v-1.4a4.2 4.2 0 0 0-3.1-4.07" />
+              <path d="M16.1 3.7a4.2 4.2 0 0 1 0 7.3" />
+            </svg>
+          </span>
+          <span>Team</span>
+        </a>
+
+        <a href="#contact">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <rect x="2.6" y="4.8" width="18.8" height="14.4" rx="2.6" />
+              <path d="M3.4 7.4 11 12.7a1.6 1.6 0 0 0 1.7 0l7.6-5.3" />
+            </svg>
+          </span>
+          <span>Contact</span>
+        </a>
+
+        <!-- Opens the sidebar rather than navigating. The href is a
+             fragment fallback for when JS is unavailable. -->
+        <a href="#loginPanel" id="sidebarTrigger" aria-expanded="false" aria-controls="loginPanel">
+          <span class="nav-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <path d="M14.2 4.4h3.2a2.7 2.7 0 0 1 2.7 2.7v9.8a2.7 2.7 0 0 1-2.7 2.7h-3.2" />
+              <path d="M9.6 8.1 13.5 12l-3.9 3.9" />
+              <path d="M13.5 12H3.4" />
+            </svg>
+          </span>
+          <span>Login</span>
+        </a>
+      </nav>
+
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===================== HERO ===================== -->
+    <section class="hero">
+      <canvas class="code-bg" data-code-bg="hero" aria-hidden="true"></canvas>
+
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow">Sialkot, Pakistan</span>
+          <h1>Accounting software built for the way your business actually works.</h1>
+          <p>
+            Ahmad Brothers is a software development company focused entirely on
+            accounts and finance systems — ledgers, invoicing, stock, payroll and
+            reporting — delivered by a team that supports you long after launch.
+          </p>
+          <div class="hero-actions">
+            <a href="#products" class="btn btn-primary">View Our Products</a>
+            <a href="#contact" class="btn btn-ghost">Contact Us</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PRODUCTS ===================== -->
+    <section class="section" id="products">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Our Products</span>
+          <h2>Software that closes your books faster.</h2>
+          <p>Modular, licensed products — pick one or run them together on a shared database.</p>
+        </div>
+
+        <div class="grid grid-3">
+          <article class="card envelope" tabindex="0">
+            <div class="env-front">
+              <span class="card-icon" aria-hidden="true">₹</span>
+              <h3>AB Ledger</h3>
+            </div>
+            <div class="env-letter">
+              <p>Double-entry accounting with multi-currency ledgers, voucher entry, and automated bank reconciliation.</p>
+              <ul class="feature-list">
+                <li>General &amp; sub-ledgers</li>
+                <li>Voucher workflow</li>
+                <li>Audit trail</li>
+              </ul>
+            </div>
+            <span class="env-flap" aria-hidden="true"></span>
+          </article>
+
+          <article class="card envelope" tabindex="0">
+            <div class="env-front">
+              <span class="card-icon" aria-hidden="true">INV</span>
+              <h3>AB Invoice</h3>
+            </div>
+            <div class="env-letter">
+              <p>Quotations, invoices, delivery challans and receipts with automatic tax calculations and branding.</p>
+              <ul class="feature-list">
+                <li>GST / VAT ready</li>
+                <li>Print &amp; PDF export</li>
+                <li>Payment reminders</li>
+              </ul>
+            </div>
+            <span class="env-flap" aria-hidden="true"></span>
+          </article>
+
+          <article class="card envelope" tabindex="0">
+            <div class="env-front">
+              <span class="card-icon" aria-hidden="true">STK</span>
+              <h3>AB Stock</h3>
+            </div>
+            <div class="env-letter">
+              <p>Inventory and warehouse control with batch tracking, reorder alerts and real-time valuation.</p>
+              <ul class="feature-list">
+                <li>Multi-warehouse</li>
+                <li>Barcode support</li>
+                <li>Reorder alerts</li>
+              </ul>
+            </div>
+            <span class="env-flap" aria-hidden="true"></span>
+          </article>
+
+          <article class="card envelope" tabindex="0">
+            <div class="env-front">
+              <span class="card-icon" aria-hidden="true">PAY</span>
+              <h3>AB Payroll</h3>
+            </div>
+            <div class="env-letter">
+              <p>Salary structures, attendance, overtime and statutory deductions processed in one monthly run.</p>
+              <ul class="feature-list">
+                <li>Attendance integration</li>
+                <li>Salary slips</li>
+                <li>Payslip email</li>
+              </ul>
+            </div>
+            <span class="env-flap" aria-hidden="true"></span>
+          </article>
+
+          <article class="card envelope" tabindex="0">
+            <div class="env-front">
+              <span class="card-icon" aria-hidden="true">RPT</span>
+              <h3>AB Reports</h3>
+            </div>
+            <div class="env-letter">
+              <p>Financial statements and dashboards — balance sheet, P&amp;L, ageing and cash-flow at a glance.</p>
+              <ul class="feature-list">
+                <li>Balance sheet &amp; P&amp;L</li>
+                <li>Receivables ageing</li>
+                <li>Excel / PDF export</li>
+              </ul>
+            </div>
+            <span class="env-flap" aria-hidden="true"></span>
+          </article>
+
+          <article class="card envelope" tabindex="0">
+            <div class="env-front">
+              <span class="card-icon" aria-hidden="true">POS</span>
+              <h3>AB Retail POS</h3>
+            </div>
+            <div class="env-letter">
+              <p>Counter billing for shops and showrooms that syncs every sale straight back into your ledger.</p>
+              <ul class="feature-list">
+                <li>Touch billing</li>
+                <li>Barcode scanning</li>
+                <li>Shift &amp; till close</li>
+              </ul>
+            </div>
+            <span class="env-flap" aria-hidden="true"></span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TEAM ===================== -->
+    <section class="section section-alt" id="team">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Our Team</span>
+          <h2>The people behind the product.</h2>
+          <p>A small, senior team — you work directly with the people who build your software.</p>
+        </div>
+
+        <div class="team-carousel" data-carousel>
+          <div class="carousel-viewport">
+            <ul class="carousel-ring">
+              <li class="carousel-item" style="--i: 0">
+                <article class="person">
+                  <div class="avatar" aria-hidden="true">MA</div>
+                  <h3>Muhammad Ahmad</h3>
+                  <span class="role">Founder &amp; CEO</span>
+                  <p>Sets product direction and handles client relationships across Sialkot and beyond.</p>
+                </article>
+              </li>
+
+              <li class="carousel-item" style="--i: 1">
+                <article class="person">
+                  <div class="avatar" aria-hidden="true">UA</div>
+                  <h3>Usman Ahmad</h3>
+                  <span class="role">Head of Development</span>
+                  <p>Leads architecture and code review for every accounts module we ship.</p>
+                </article>
+              </li>
+
+              <li class="carousel-item" style="--i: 2">
+                <article class="person">
+                  <div class="avatar" aria-hidden="true">SA</div>
+                  <h3>Sara Ahmed</h3>
+                  <span class="role">Lead Accountant Consultant</span>
+                  <p>Translates real accounting practice into clean, compliant software workflows.</p>
+                </article>
+              </li>
+
+              <li class="carousel-item" style="--i: 3">
+                <article class="person">
+                  <div class="avatar" aria-hidden="true">BA</div>
+                  <h3>Bilal Ahmad</h3>
+                  <span class="role">Support &amp; Implementation</span>
+                  <p>Runs installations, data migration and training, then stays on for support.</p>
+                </article>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT ===================== -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Contact</span>
+          <h2>Let's talk about your accounts system.</h2>
+          <p>No forms — just reach us directly using any of the links below.</p>
+        </div>
+
+        <div class="grid grid-3">
+          <a class="contact-link" href="mailto:info@ahmadbrothers.pk">
+            <span class="contact-label">Email</span>
+            <span class="contact-value">info@ahmadbrothers.pk</span>
+            <span class="contact-hint">Send us an email →</span>
+          </a>
+
+          <a class="contact-link" href="tel:+925212345678">
+            <span class="contact-label">Phone</span>
+            <span class="contact-value">+92 52 123 4567</span>
+            <span class="contact-hint">Call our office →</span>
+          </a>
+
+          <a class="contact-link" href="https://wa.me/923001234567" target="_blank" rel="noopener noreferrer">
+            <span class="contact-label">WhatsApp</span>
+            <span class="contact-value">+92 300 1234567</span>
+            <span class="contact-hint">Chat on WhatsApp →</span>
+          </a>
+
+          <a class="contact-link" href="https://maps.google.com/?q=Sialkot,+Pakistan" target="_blank" rel="noopener noreferrer">
+            <span class="contact-label">Office</span>
+            <span class="contact-value">Sialkot, Punjab, Pakistan</span>
+            <span class="contact-hint">View on map →</span>
+          </a>
+
+          <a class="contact-link" href="https://www.linkedin.com/company/ahmadbrothers" target="_blank" rel="noopener noreferrer">
+            <span class="contact-label">LinkedIn</span>
+            <span class="contact-value">/company/ahmadbrothers</span>
+            <span class="contact-hint">Connect with us →</span>
+          </a>
+
+          <a class="contact-link" href="https://github.com/ahmadbrothers" target="_blank" rel="noopener noreferrer">
+            <span class="contact-label">GitHub</span>
+            <span class="contact-value">@ahmadbrothers</span>
+            <span class="contact-hint">See our code →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="brand">
+          <span class="brand-mark">AB</span>
+          <span class="brand-text">
+            <strong>Ahmad Brothers</strong>
+          </span>
+        </a>
+        <p>Accounting software designed, built and supported in Sialkot, Pakistan.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Company</h4>
+        <a href="#team">Our Team</a>
+        <a href="#products">Products</a>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Reach Us</h4>
+        <a href="mailto:info@ahmadbrothers.pk">info@ahmadbrothers.pk</a>
+        <a href="tel:+925212345678">+92 52 123 4567</a>
+        <a href="https://wa.me/923001234567" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="https://maps.google.com/?q=Sialkot,+Pakistan" target="_blank" rel="noopener noreferrer">Sialkot, Pakistan</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="year">2026</span> Ahmad Brothers. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- ===================== SIDEBAR =====================
+       Opened by the Login link. Every href below marked DEMO is a
+       placeholder — swap them for the real routes. The # links are
+       live and jump to sections on this page. -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop" hidden></div>
+
+  <aside class="sidebar" id="loginPanel" aria-label="Site menu">
+    <div class="sidebar-head">
+      <span class="sidebar-title">Menu</span>
+      <button class="sidebar-close" id="sidebarClose" type="button" aria-label="Close menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" focusable="false">
+          <path d="M6 6l12 12M18 6 6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="sidebar-group">
+        <h4>Find us</h4>
+
+        <!-- DEMO: Facebook URL is a guess following the LinkedIn /
+             GitHub naming. Swap in the real page. -->
+        <a class="sidebar-social" data-net="facebook" href="https://www.facebook.com/ahmadbrothers" target="_blank" rel="noopener noreferrer">
+          <span class="sidebar-social-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor" focusable="false">
+              <path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.05V9.41c0-3.02 1.79-4.69 4.53-4.69 1.31 0 2.68.24 2.68.24v2.96h-1.51c-1.49 0-1.95.93-1.95 1.89v2.26h3.32l-.53 3.5h-2.79V24C19.61 23.1 24 18.1 24 12.07" />
+            </svg>
+          </span>
+          <span class="sidebar-social-text">
+            <strong>Facebook</strong>
+            <small>/ahmadbrothers</small>
+          </span>
+        </a>
+
+        <a class="sidebar-social" data-net="whatsapp" href="https://wa.me/923001234567" target="_blank" rel="noopener noreferrer">
+          <span class="sidebar-social-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor" focusable="false">
+              <path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.44-.53.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.66-1.61-.91-2.2-.25-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.87 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.3 1.26.49 1.7.62.71.23 1.36.2 1.87.12.57-.09 1.75-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.28-.19-.57-.34M12.05 21.79a9.9 9.9 0 0 1-5.04-1.38l-.36-.22-3.74.99 1-3.65-.24-.38a9.9 9.9 0 0 1-1.51-5.26C2.16 6.38 6.6 1.91 12.06 1.91a9.83 9.83 0 0 1 6.98 2.9 9.83 9.83 0 0 1 2.9 6.99c-.01 5.45-4.44 9.88-9.89 9.88M20.52 2.03A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.89c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.68 1.45h.01c6.55 0 11.89-5.34 11.89-11.89a11.82 11.82 0 0 0-3.48-8.41" />
+            </svg>
+          </span>
+          <span class="sidebar-social-text">
+            <strong>WhatsApp</strong>
+            <small>+92 300 1234567</small>
+          </span>
+        </a>
+
+        <a class="sidebar-social" data-net="linkedin" href="https://www.linkedin.com/company/ahmadbrothers" target="_blank" rel="noopener noreferrer">
+          <span class="sidebar-social-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor" focusable="false">
+              <path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.13 1.44-2.13 2.94v5.66H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13m1.78 13.02H3.56V9h3.56zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0" />
+            </svg>
+          </span>
+          <span class="sidebar-social-text">
+            <strong>LinkedIn</strong>
+            <small>/company/ahmadbrothers</small>
+          </span>
+        </a>
+
+        <a class="sidebar-social" data-net="github" href="https://github.com/ahmadbrothers" target="_blank" rel="noopener noreferrer">
+          <span class="sidebar-social-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor" focusable="false">
+              <path d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.9 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .3" />
+            </svg>
+          </span>
+          <span class="sidebar-social-text">
+            <strong>GitHub</strong>
+            <small>@ahmadbrothers</small>
+          </span>
+        </a>
+      </div>
+
+      <!-- our sister company, on its own page -->
+      <div class="sidebar-group">
+        <h4>Our company</h4>
+        <a class="sidebar-social" data-net="mbt" href="mb-traders/index.html">
+          <span class="sidebar-social-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+              <path d="M3.2 9.4 12 3.2l8.8 6.2v9.2a1.4 1.4 0 0 1-1.4 1.4H4.6a1.4 1.4 0 0 1-1.4-1.4z" />
+              <path d="M9.4 20V14h5.2v6" />
+            </svg>
+          </span>
+          <span class="sidebar-social-text">
+            <strong>MB Traders</strong>
+            <small>Wholesale &amp; trading</small>
+          </span>
+        </a>
+      </div>
+    </nav>
+
+    <div class="sidebar-foot">
+      <a href="mailto:info@ahmadbrothers.pk">info@ahmadbrothers.pk</a>
+      <p>Sialkot, Punjab, Pakistan</p>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>

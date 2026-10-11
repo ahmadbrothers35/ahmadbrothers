@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300" role="img" aria-label="Stainless steel cookware set">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f766e" />
+      <stop offset="1" stop-color="#22c55e" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="300" fill="url(#bg)" />
+  <g fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity=".95">
+    <path d="M112 150h152v46a46 46 0 0 1-46 46h-60a46 46 0 0 1-46-46z" />
+    <path d="M264 164h44a20 20 0 0 1 0 40h-44" />
+    <path d="M112 150l34-24h84l34 24" />
+    <path d="M186 126V96" />
+    <circle cx="186" cy="88" r="10" />
+  </g>
+</svg>
