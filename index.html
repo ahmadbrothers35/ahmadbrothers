@@ -68,29 +68,98 @@
       <section class="page hero" data-page="home">
         <div class="container hero-grid">
           <div class="hero-copy reveal">
-            <span class="eyebrow"><span class="dot"></span> Software developers · Sialkot, Pakistan</span>
-            <h1>We build <span class="gradient-text"
-                data-rotate='["websites","mobile apps","cloud platforms"]'>websites</span> that grow businesses.</h1>
+            <h1>
+              <span class="hero-line">We build</span>
+              <span class="hero-line"><span class="gradient-text"
+                  data-rotate='["websites","cloud platforms","mobile apps"]'>websites</span></span>
+              <span class="hero-line">that grow businesses.</span>
+            </h1>
             <p class="hero-lead">
               Ahmad Brothers is a software development team crafting reliable, scalable digital
               products for startups and established businesses around the world.
             </p>
             <div class="hero-actions">
               <a class="btn btn-primary" href="#" data-page="contact">Start a project <span aria-hidden="true">→</span></a>
-              <a class="btn btn-ghost" href="#" data-page="services">Our services</a>
-            </div>
-            <div class="hero-meta">
-              <span><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="m5 12 4 4L19 6" />
-                </svg> Clean, maintainable code</span>
-              <span><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="m5 12 4 4L19 6" />
-                </svg> On-time delivery</span>
-              <span><svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="m5 12 4 4L19 6" />
-                </svg> Ongoing support</span>
             </div>
           </div>
+
+          <nav class="hero-globe reveal" data-globe aria-label="Our services">
+            <div class="globe-sphere" aria-hidden="true">
+              <div class="globe-tilt">
+                <div class="globe-drift">
+                  <img class="globe-earth" src="images/globe-earth.png" alt="" />
+                  <svg class="globe-svg" viewBox="0 0 400 400" focusable="false">
+                    <defs>
+                      <radialGradient id="globe-glow" cx="50%" cy="42%" r="52%">
+                        <stop offset="0" stop-color="#38bdf8" stop-opacity="0.22" />
+                        <stop offset="0.55" stop-color="#38bdf8" stop-opacity="0.06" />
+                        <stop offset="1" stop-color="#38bdf8" stop-opacity="0" />
+                      </radialGradient>
+                    </defs>
+                    <circle cx="200" cy="200" r="192" fill="url(#globe-glow)" />
+                    <g class="globe-nodes">
+                      <circle cx="286" cy="130" r="2.4" />
+                      <circle cx="140" cy="252" r="2" />
+                      <circle cx="250" cy="300" r="1.7" />
+                    </g>
+                  </svg>
+                  <span class="globe-scan" aria-hidden="true"></span>
+                </div>
+              </div>
+            </div>
+
+            <span class="globe-orbit-ring" aria-hidden="true"></span>
+
+            <div class="globe-links">
+              <a class="globe-link" href="#" data-page="services" style="--angle: 30deg"
+                aria-label="Web development — view our services">
+                <span aria-hidden="true">Web development</span>
+                <svg class="globe-link-arrow" aria-hidden="true" viewBox="0 0 8 8">
+                  <path d="M2 6 6 2M2.5 2H6v3.5" />
+                </svg>
+              </a>
+              <a class="globe-link" href="#" data-page="services" style="--angle: 90deg"
+                aria-label="Mobile apps — view our services">
+                <span aria-hidden="true">Mobile apps</span>
+                <svg class="globe-link-arrow" aria-hidden="true" viewBox="0 0 8 8">
+                  <path d="M2 6 6 2M2.5 2H6v3.5" />
+                </svg>
+              </a>
+              <a class="globe-link" href="#" data-page="services" style="--angle: 150deg"
+                aria-label="Custom software — view our services">
+                <span aria-hidden="true">Custom software</span>
+                <svg class="globe-link-arrow" aria-hidden="true" viewBox="0 0 8 8">
+                  <path d="M2 6 6 2M2.5 2H6v3.5" />
+                </svg>
+              </a>
+              <a class="globe-link" href="#" data-page="services" style="--angle: 210deg"
+                aria-label="UI and UX design — view our services">
+                <span aria-hidden="true">UI/UX design</span>
+                <svg class="globe-link-arrow" aria-hidden="true" viewBox="0 0 8 8">
+                  <path d="M2 6 6 2M2.5 2H6v3.5" />
+                </svg>
+              </a>
+              <a class="globe-link" href="#" data-page="services" style="--angle: 270deg"
+                aria-label="Cloud and DevOps — view our services">
+                <span aria-hidden="true">Cloud &amp; DevOps</span>
+                <svg class="globe-link-arrow" aria-hidden="true" viewBox="0 0 8 8">
+                  <path d="M2 6 6 2M2.5 2H6v3.5" />
+                </svg>
+              </a>
+              <a class="globe-link" href="#" data-page="services" style="--angle: 330deg"
+                aria-label="Support and maintenance — view our services">
+                <span aria-hidden="true">Support</span>
+                <svg class="globe-link-arrow" aria-hidden="true" viewBox="0 0 8 8">
+                  <path d="M2 6 6 2M2.5 2H6v3.5" />
+                </svg>
+              </a>
+            </div>
+
+            <span class="globe-hint" aria-hidden="true">
+              <span class="globe-hint-desktop">Hover to orbit</span>
+              <span class="globe-hint-mobile">Tilt to orbit</span>
+            </span>
+          </nav>
         </div>
       </section>
 
@@ -283,41 +352,165 @@
 
       <!-- About -->
       <section class="page section section-alt about-section" data-page="about">
-        <div class="about-bg" aria-hidden="true"></div>
         <div class="container about-content">
-          <div class="about-copy reveal">
+          <div class="section-head about-head reveal">
             <span class="section-eyebrow">About us</span>
-            <h2>A small team with a big engineering mindset.</h2>
-            <p>
-              Based in Sialkot, Pakistan, Ahmad Brothers brings together designers and developers
-              who love solving real problems with thoughtful technology. We work as an extension of
-              your team — transparent, communicative, and genuinely invested in your outcome.
-            </p>
-            <p>
-              Whether you are validating a new idea or modernizing a legacy system, we bring the
-              same care to every line of code we write.
-            </p>
-            <div class="business-box">
-              <h3><span class="business-badge">MB</span> MB Traders</h3>
-              <p>
-                Beyond software, Ahmad Brothers also runs <strong>MB Traders</strong> — a trading
-                agency for dry foods and snacks distribution. We supply dry foods and snacks from
-                leading manufacturers to retail stores, connecting quality products with the right
-                shelves across the region.
-              </p>
-              <ul class="mini-list">
-                <li>Dry foods &amp; snacks distribution</li>
-                <li>Trusted manufacturer partnerships</li>
-                <li>Reliable supply to retail stores</li>
-                <li>On-time delivery and fair pricing</li>
-              </ul>
-              <p class="business-note">
-                Two businesses, one family name — engineering products <em>and</em> moving goods,
-                always with the same promise of quality and trust.
-              </p>
-            </div>
-            <a class="btn btn-ghost" href="#" data-page="contact">Work with us <span aria-hidden="true">→</span></a>
+            <h2>Three gears, one family name.</h2>
+            <p>Software, trade and fresh bakes, moving together from Sialkot to the world.</p>
           </div>
+
+          <div class="gear-stage">
+            <svg class="gear-chain" viewBox="0 0 1040 640" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="chain-gradient" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#38bdf8" />
+                  <stop offset="0.55" stop-color="#818cf8" />
+                  <stop offset="1" stop-color="#38bdf8" />
+                </linearGradient>
+              </defs>
+              <path class="chain-rail"
+                d="M 283.85 32.49 L 791.06 1.87 A 148.4 148.4 0 0 1 948.4 150 L 948.4 470 A 148.4 148.4 0 0 1 785.29 617.67 L 273.43 566.68 A 268 268 0 0 1 283.85 32.49 Z" />
+              <path class="chain-links"
+                d="M 283.85 32.49 L 791.06 1.87 A 148.4 148.4 0 0 1 948.4 150 L 948.4 470 A 148.4 148.4 0 0 1 785.29 617.67 L 273.43 566.68 A 268 268 0 0 1 283.85 32.49 Z" />
+            </svg>
+
+            <article class="gear gear-large">
+              <svg class="gear-art" viewBox="0 0 560 560" aria-hidden="true" focusable="false">
+                <defs>
+                  <radialGradient id="gear-face-big" cx="36%" cy="28%" r="78%">
+                    <stop offset="0" stop-color="#1d2f4d" />
+                    <stop offset="0.55" stop-color="#111d31" />
+                    <stop offset="1" stop-color="#0a1322" />
+                  </radialGradient>
+                  <linearGradient id="gear-edge-big" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#38bdf8" />
+                    <stop offset="0.5" stop-color="#818cf8" />
+                    <stop offset="1" stop-color="#38bdf8" />
+                  </linearGradient>
+                </defs>
+                <path class="gear-body"
+                  d="M 539.94 285.45 L 538.43 308.53 L 504.07 309.5 L 499.48 333.91 L 529.68 352.54 L 522.24 374.45 L 488.8 366.49 L 478.05 388.88 L 502.39 414.69 L 489.54 433.92 L 459.3 417.58 L 443.12 436.42 L 459.96 467.66 L 442.56 482.91 L 417.58 459.3 L 397.07 473.31 L 405.26 507.84 L 384.51 518.07 L 366.49 488.8 L 343.05 497.03 L 342.02 532.49 L 319.33 537.01 L 309.5 504.07 L 284.73 505.95 L 274.55 539.94 L 251.47 538.43 L 250.5 504.07 L 226.09 499.48 L 207.46 529.68 L 185.55 522.24 L 193.51 488.8 L 171.12 478.05 L 145.31 502.39 L 126.08 489.54 L 142.42 459.3 L 123.58 443.12 L 92.34 459.96 L 77.09 442.56 L 100.7 417.58 L 86.69 397.07 L 52.16 405.26 L 41.93 384.51 L 71.2 366.49 L 62.97 343.05 L 27.51 342.02 L 22.99 319.33 L 55.93 309.5 L 54.05 284.73 L 20.06 274.55 L 21.57 251.47 L 55.93 250.5 L 60.52 226.09 L 30.32 207.46 L 37.76 185.55 L 71.2 193.51 L 81.95 171.12 L 57.61 145.31 L 70.46 126.08 L 100.7 142.42 L 116.88 123.58 L 100.04 92.34 L 117.44 77.09 L 142.42 100.7 L 162.93 86.69 L 154.74 52.16 L 175.49 41.93 L 193.51 71.2 L 216.95 62.97 L 217.98 27.51 L 240.67 22.99 L 250.5 55.93 L 275.27 54.05 L 285.45 20.06 L 308.53 21.57 L 309.5 55.93 L 333.91 60.52 L 352.54 30.32 L 374.45 37.76 L 366.49 71.2 L 388.88 81.95 L 414.69 57.61 L 433.92 70.46 L 417.58 100.7 L 436.42 116.88 L 467.66 100.04 L 482.91 117.44 L 459.3 142.42 L 473.31 162.93 L 507.84 154.74 L 518.07 175.49 L 488.8 193.51 L 497.03 216.95 L 532.49 217.98 L 537.01 240.67 L 504.07 250.5 L 505.95 275.27 Z" />
+                <circle class="gear-groove" cx="280" cy="280" r="202" />
+                <circle class="gear-groove" cx="280" cy="280" r="168" />
+                <g class="gear-bolts">
+                  <circle cx="480" cy="280" r="7" />
+                  <circle cx="380" cy="453.2" r="7" />
+                  <circle cx="180" cy="453.2" r="7" />
+                  <circle cx="80" cy="280" r="7" />
+                  <circle cx="180" cy="106.8" r="7" />
+                  <circle cx="380" cy="106.8" r="7" />
+                </g>
+              </svg>
+              <div class="gear-face">
+                <img class="gear-watermark gear-watermark-logo" src="images/logo.png" alt="" aria-hidden="true" />
+                <div class="gear-copy">
+                  <span class="gear-tag">Ahmad Brothers · Software</span>
+                  <h3>A small team with a big engineering mindset.</h3>
+                  <p>
+                    Based in Sialkot, Pakistan, we design and build reliable web, mobile and cloud
+                    products — an extension of your team, invested in your outcome.
+                  </p>
+                  <a class="btn btn-ghost gear-btn" href="#" data-page="contact">Work with us <span aria-hidden="true">→</span></a>
+                </div>
+              </div>
+            </article>
+
+            <div class="chain-vertical" aria-hidden="true"></div>
+
+            <article class="gear gear-small gear-mb">
+              <svg class="gear-art" viewBox="0 0 300 300" aria-hidden="true" focusable="false">
+                <defs>
+                  <radialGradient id="gear-face-small" cx="36%" cy="28%" r="78%">
+                    <stop offset="0" stop-color="#2a2144" />
+                    <stop offset="0.55" stop-color="#171327" />
+                    <stop offset="1" stop-color="#0c0a17" />
+                  </radialGradient>
+                  <linearGradient id="gear-edge-small" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#f0abfc" />
+                    <stop offset="0.5" stop-color="#818cf8" />
+                    <stop offset="1" stop-color="#f0abfc" />
+                  </linearGradient>
+                </defs>
+                <path class="gear-body"
+                  d="M 299.93 154.71 L 297.96 174.63 L 275.54 174.97 L 269.74 195.24 L 286.71 211.73 L 277.28 229.38 L 256.43 221.11 L 243.31 237.62 L 252.68 259.35 L 237.21 272.04 L 221.11 256.43 L 202.67 266.66 L 203.02 290.32 L 183.87 296.13 L 174.97 275.54 L 154.02 277.94 L 145.29 299.93 L 125.37 297.96 L 125.03 275.54 L 104.76 269.74 L 88.27 286.71 L 70.62 277.28 L 78.89 256.43 L 62.38 243.31 L 40.65 252.68 L 27.96 237.21 L 43.57 221.11 L 33.34 202.67 L 9.68 203.02 L 3.87 183.87 L 24.46 174.97 L 22.06 154.02 L 0.07 145.29 L 2.04 125.37 L 24.46 125.03 L 30.26 104.76 L 13.29 88.27 L 22.72 70.62 L 43.57 78.89 L 56.69 62.38 L 47.32 40.65 L 62.79 27.96 L 78.89 43.57 L 97.33 33.34 L 96.98 9.68 L 116.13 3.87 L 125.03 24.46 L 145.98 22.06 L 154.71 0.07 L 174.63 2.04 L 174.97 24.46 L 195.24 30.26 L 211.73 13.29 L 229.38 22.72 L 221.11 43.57 L 237.62 56.69 L 259.35 47.32 L 272.04 62.79 L 256.43 78.89 L 266.66 97.33 L 290.32 96.98 L 296.13 116.13 L 275.54 125.03 L 277.94 145.98 Z" />
+                <circle class="gear-groove" cx="150" cy="150" r="107" />
+                <g class="gear-bolts">
+                  <circle cx="260" cy="150" r="4.5" />
+                  <circle cx="184" cy="254.6" r="4.5" />
+                  <circle cx="61" cy="214.7" r="4.5" />
+                  <circle cx="61" cy="85.3" r="4.5" />
+                  <circle cx="184" cy="45.4" r="4.5" />
+                </g>
+              </svg>
+              <div class="gear-face">
+                <svg class="gear-monogram" viewBox="0 0 200 120" aria-hidden="true" focusable="false">
+                  <defs>
+                    <linearGradient id="mb-gradient" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0" stop-color="#f0abfc" />
+                      <stop offset="1" stop-color="#818cf8" />
+                    </linearGradient>
+                  </defs>
+                  <text x="100" y="94" text-anchor="middle" font-size="112" font-weight="800"
+                    letter-spacing="-6" font-family="'Plus Jakarta Sans', sans-serif">MB</text>
+                </svg>
+                <div class="gear-copy">
+                  <span class="gear-tag">Other business</span>
+                  <h3>MB Traders</h3>
+                  <p>
+                    Dry foods &amp; snacks distribution to retail shelves across the region.
+                  </p>
+                  <span class="gear-meta">Distribution · Retail</span>
+                </div>
+              </div>
+            </article>
+
+            <div class="chain-vertical" aria-hidden="true"></div>
+
+            <article class="gear gear-small gear-oven">
+              <svg class="gear-art" viewBox="0 0 300 300" aria-hidden="true" focusable="false">
+                <defs>
+                  <radialGradient id="gear-face-oven" cx="36%" cy="28%" r="78%">
+                    <stop offset="0" stop-color="#3a2a19" />
+                    <stop offset="0.55" stop-color="#241a10" />
+                    <stop offset="1" stop-color="#140e08" />
+                  </radialGradient>
+                  <linearGradient id="gear-edge-oven" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0" stop-color="#fbbf24" />
+                    <stop offset="0.5" stop-color="#f59e0b" />
+                    <stop offset="1" stop-color="#fbbf24" />
+                  </linearGradient>
+                </defs>
+                <path class="gear-body"
+                  d="M 299.93 154.71 L 297.96 174.63 L 275.54 174.97 L 269.74 195.24 L 286.71 211.73 L 277.28 229.38 L 256.43 221.11 L 243.31 237.62 L 252.68 259.35 L 237.21 272.04 L 221.11 256.43 L 202.67 266.66 L 203.02 290.32 L 183.87 296.13 L 174.97 275.54 L 154.02 277.94 L 145.29 299.93 L 125.37 297.96 L 125.03 275.54 L 104.76 269.74 L 88.27 286.71 L 70.62 277.28 L 78.89 256.43 L 62.38 243.31 L 40.65 252.68 L 27.96 237.21 L 43.57 221.11 L 33.34 202.67 L 9.68 203.02 L 3.87 183.87 L 24.46 174.97 L 22.06 154.02 L 0.07 145.29 L 2.04 125.37 L 24.46 125.03 L 30.26 104.76 L 13.29 88.27 L 22.72 70.62 L 43.57 78.89 L 56.69 62.38 L 47.32 40.65 L 62.79 27.96 L 78.89 43.57 L 97.33 33.34 L 96.98 9.68 L 116.13 3.87 L 125.03 24.46 L 145.98 22.06 L 154.71 0.07 L 174.63 2.04 L 174.97 24.46 L 195.24 30.26 L 211.73 13.29 L 229.38 22.72 L 221.11 43.57 L 237.62 56.69 L 259.35 47.32 L 272.04 62.79 L 256.43 78.89 L 266.66 97.33 L 290.32 96.98 L 296.13 116.13 L 275.54 125.03 L 277.94 145.98 Z" />
+                <circle class="gear-groove" cx="150" cy="150" r="107" />
+                <g class="gear-bolts">
+                  <circle cx="260" cy="150" r="4.5" />
+                  <circle cx="184" cy="254.6" r="4.5" />
+                  <circle cx="61" cy="214.7" r="4.5" />
+                  <circle cx="61" cy="85.3" r="4.5" />
+                  <circle cx="184" cy="45.4" r="4.5" />
+                </g>
+              </svg>
+              <div class="gear-face">
+                <span class="gear-watermark-wrap" aria-hidden="true">
+                  <img class="gear-watermark gear-watermark-oven" src="images/oven-diaries.jpg" alt="" />
+                </span>
+                <div class="gear-copy">
+                  <span class="gear-tag">Our bakery</span>
+                  <h3>Oven Diaries</h3>
+                  <p>
+                    Sweet moments — fresh baked every day.
+                  </p>
+                  <span class="gear-meta">Bakery · Fresh daily</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <p class="about-note reveal">
+            Three businesses, one family name — engineering products, moving goods
+            <em>and</em> fresh bakes, always with the same promise of quality and trust.
+          </p>
         </div>
       </section>
 

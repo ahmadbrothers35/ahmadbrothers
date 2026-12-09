@@ -123,6 +123,160 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   }
 
+  /* --- Hero service globe --- */
+  const globe = document.querySelector("[data-globe]");
+  const hero = document.querySelector(".hero");
+
+  if (globe && hero) {
+    const globeHover = window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 900px)");
+    const globeTilt = window.matchMedia("(max-width: 899px), (hover: none) and (pointer: coarse)");
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    let spin = -12;
+    let autoSpeed = 0;
+    let targetSpeed = 0;
+    let velocity = 0;
+    let rafId = 0;
+    let lastFrame = 0;
+
+    /* Phones and tablets: orbit follows the left/right tilt of the device. */
+    const TILT_CENTER_RANGE = 36; // degrees of tilt that reach the edge
+    const TILT_ORBIT_RANGE = 46; // orbit offset in degrees at the edge
+    let tiltBase = null;
+    let tiltCenter = null;
+    let tiltTarget = spin;
+    let tiltActive = false;
+
+    const applySpin = () => {
+      globe.style.setProperty("--spin", `${spin.toFixed(2)}deg`);
+    };
+
+    const frame = (now) => {
+      const dt = Math.min(0.05, Math.max(0.001, (now - lastFrame) / 1000));
+      lastFrame = now;
+
+      if (tiltActive) {
+        const delta = tiltTarget - spin;
+        spin += delta * Math.min(1, dt * 9);
+        if (Math.abs(tiltTarget - spin) < 0.02) spin = tiltTarget;
+      } else {
+        if (targetSpeed !== 0 || autoSpeed !== 0) {
+          const easing = targetSpeed !== 0 ? 7 : 6;
+          autoSpeed += ((targetSpeed || 0) - autoSpeed) * Math.min(1, dt * easing);
+          if (targetSpeed === 0 && Math.abs(autoSpeed) < 0.04) autoSpeed = 0;
+          spin += autoSpeed * dt;
+        }
+
+        if (velocity !== 0) {
+          spin += velocity * dt;
+          velocity *= Math.pow(0.045, dt);
+          if (Math.abs(velocity) < 1.5) velocity = 0;
+        }
+      }
+
+      applySpin();
+
+      const tiltAlive = tiltActive && Math.abs(tiltTarget - spin) > 0.01;
+      const alive =
+        !reduceMotion.matches &&
+        (tiltAlive || targetSpeed !== 0 || autoSpeed !== 0 || velocity !== 0);
+
+      rafId = alive ? window.requestAnimationFrame(frame) : 0;
+    };
+
+    const startLoop = () => {
+      if (reduceMotion.matches || rafId) return;
+      lastFrame = window.performance.now();
+      rafId = window.requestAnimationFrame(frame);
+    };
+
+    applySpin();
+
+    /* Desktop: keep the orbit turning while the pointer is over the globe. */
+    const setHover = (active) => {
+      if (!globeHover.matches || reduceMotion.matches) return;
+
+      if (active) {
+        if (globe.contains(document.activeElement)) return;
+        targetSpeed = 13;
+        globe.classList.add("is-spinning");
+        startLoop();
+      } else {
+        targetSpeed = 0;
+        globe.classList.remove("is-spinning");
+      }
+    };
+
+    globe.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "mouse") setHover(true);
+    });
+
+    globe.addEventListener("pointerleave", (event) => {
+      if (event.pointerType === "mouse") setHover(false);
+    });
+
+    /* Pause the motion while a link has keyboard focus. */
+    globe.addEventListener("focusin", () => {
+      targetSpeed = 0;
+      autoSpeed = 0;
+      velocity = 0;
+      globe.classList.remove("is-spinning");
+    });
+
+    /* gamma is the device's left/right tilt: positive tilts right. */
+    const onDeviceTilt = (event) => {
+      if (!globeTilt.matches || reduceMotion.matches) return;
+      if (typeof event.gamma !== "number") return;
+
+      if (tiltCenter === null) {
+        tiltCenter = event.gamma;
+        tiltBase = spin;
+      }
+
+      const relative = Math.max(
+        -TILT_CENTER_RANGE,
+        Math.min(TILT_CENTER_RANGE, event.gamma - tiltCenter)
+      );
+      tiltTarget = tiltBase + (relative / TILT_CENTER_RANGE) * TILT_ORBIT_RANGE;
+      tiltActive = true;
+      startLoop();
+    };
+
+    window.addEventListener("deviceorientation", onDeviceTilt, { passive: true });
+
+    /* iOS only exposes motion sensors after a user gesture grants access. */
+    let tiltPermissionAsked = false;
+    const requestTiltPermission = () => {
+      if (!globeTilt.matches || tiltPermissionAsked) return;
+
+      const OrientationEvent = window.DeviceOrientationEvent;
+      if (!OrientationEvent || typeof OrientationEvent.requestPermission !== "function") return;
+
+      tiltPermissionAsked = true;
+      OrientationEvent.requestPermission().catch(() => {});
+    };
+
+    hero.addEventListener("pointerdown", requestTiltPermission, { passive: true });
+
+    globeTilt.addEventListener("change", (event) => {
+      if (event.matches) return;
+      tiltActive = false;
+      tiltBase = null;
+      tiltCenter = null;
+    });
+
+    reduceMotion.addEventListener("change", (event) => {
+      if (!event.matches) return;
+      targetSpeed = 0;
+      autoSpeed = 0;
+      velocity = 0;
+      tiltActive = false;
+      tiltBase = null;
+      tiltCenter = null;
+      globe.classList.remove("is-spinning");
+    });
+  }
+
   /* --- Current year in the footer --- */
   const year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
