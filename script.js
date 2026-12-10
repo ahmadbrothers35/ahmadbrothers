@@ -277,6 +277,86 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  /* --- Custom circle cursor --- */
+  const cursor = document.querySelector(".cursor");
+  if (cursor) {
+    const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+    const desktop = window.matchMedia("(min-width: 900px)");
+    const cursorEnabled = () => finePointer.matches && desktop.matches;
+
+    let currentX = -100;
+    let currentY = -100;
+    let targetX = -100;
+    let targetY = -100;
+    let frame = null;
+    let visible = false;
+
+    const placeCursor = () => {
+      cursor.style.transform =
+        `translate3d(${currentX}px, ${currentY}px, 0) translate(-50%, -50%)`;
+    };
+
+    const hideCursor = () => {
+      visible = false;
+      cursor.classList.remove("is-visible", "is-link");
+      if (frame) {
+        window.cancelAnimationFrame(frame);
+        frame = null;
+      }
+    };
+
+    const moveCursor = () => {
+      frame = null;
+      currentX += (targetX - currentX) * 0.35;
+      currentY += (targetY - currentY) * 0.35;
+
+      if (Math.abs(targetX - currentX) < 0.1 && Math.abs(targetY - currentY) < 0.1) {
+        currentX = targetX;
+        currentY = targetY;
+      }
+
+      placeCursor();
+
+      if (Math.abs(targetX - currentX) > 0.1 || Math.abs(targetY - currentY) > 0.1) {
+        frame = window.requestAnimationFrame(moveCursor);
+      }
+    };
+
+    document.addEventListener("pointermove", (event) => {
+      if (event.pointerType === "touch" || !cursorEnabled()) {
+        hideCursor();
+        return;
+      }
+
+      targetX = event.clientX;
+      targetY = event.clientY;
+
+      if (!visible) {
+        currentX = targetX;
+        currentY = targetY;
+        visible = true;
+        cursor.classList.add("is-visible");
+        placeCursor();
+      }
+
+      const target = event.target instanceof Element ? event.target : null;
+      cursor.classList.toggle("is-link", Boolean(target && target.closest("a")));
+
+      if (!frame) frame = window.requestAnimationFrame(moveCursor);
+    }, { passive: true });
+
+    document.addEventListener("pointerleave", hideCursor);
+    document.documentElement.addEventListener("mouseleave", hideCursor);
+    window.addEventListener("blur", hideCursor);
+
+    finePointer.addEventListener("change", (event) => {
+      if (!event.matches) hideCursor();
+    });
+    desktop.addEventListener("change", (event) => {
+      if (!event.matches) hideCursor();
+    });
+  }
+
   /* --- Current year in the footer --- */
   const year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());

@@ -718,6 +718,18 @@ svg {
     flex: 1;
   }
 
+  /* Give the headline a little more room so it can scale up on phones
+     without breaking onto a fourth line. */
+  .page.hero > .container.hero-grid {
+    width: min(calc(100% - 24px), var(--container));
+  }
+
+  .hero h1 {
+    font-size: clamp(29px, 9.2vw, 58px);
+    line-height: 1.16;
+    letter-spacing: -2.1px;
+  }
+
   .hero-grid {
     position: relative;
   }
@@ -1620,6 +1632,7 @@ svg {
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: rgba(255, 255, 255, 0.025);
+  text-align: center;
 }
 
 .step-num {
@@ -1725,9 +1738,9 @@ svg {
 .info-list {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-  max-width: 900px;
-  margin: 28px auto 0;
+  gap: 8px;
+  max-width: 680px;
+  margin: 24px auto 0;
   padding: 0;
   list-style: none;
   text-align: center;
@@ -1738,11 +1751,12 @@ svg {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
-  padding: 12px 10px;
+  justify-content: center;
+  gap: 5px;
+  padding: 10px 8px;
   overflow: hidden;
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 10px;
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.01));
   transition:
     transform 0.35s cubic-bezier(0.22, 0.9, 0.3, 1.25),
@@ -1805,7 +1819,7 @@ svg {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   text-align: center;
 }
 
@@ -1814,12 +1828,12 @@ svg {
 }
 
 .info-list li>a {
-  padding: 12px 10px;
+  padding: 10px 8px;
 }
 
 .info-list li:hover,
 .info-list li:focus-within {
-  transform: translateY(-6px) scale(1.015);
+  transform: translateY(-4px) scale(1.01);
   border-color: rgba(56, 189, 248, 0.65);
   background: rgba(56, 189, 248, 0.07);
   box-shadow:
@@ -1836,9 +1850,9 @@ svg {
 .info-icon {
   display: grid;
   place-items: center;
-  width: 54px;
-  height: 54px;
-  border-radius: 14px;
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
   background: rgba(56, 189, 248, 0.11);
   color: var(--accent);
   transition:
@@ -1849,8 +1863,8 @@ svg {
 }
 
 .info-icon svg {
-  width: 26px;
-  height: 26px;
+  width: 20px;
+  height: 20px;
 }
 
 .info-list li:hover .info-icon,
@@ -1863,8 +1877,8 @@ svg {
 
 .info-list strong {
   display: block;
-  margin-bottom: 2px;
-  font-size: 13.5px;
+  margin-bottom: 1px;
+  font-size: 12.5px;
 }
 
 .info-list li:hover strong,
@@ -1876,7 +1890,13 @@ svg {
 .info-list li>a>span>span {
   display: block;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 11.5px;
+}
+
+/* Keep contact/social cards but hide their written details. */
+.info-list li.info-detail-hidden>span>span,
+.info-list li.info-detail-hidden>a>span>span {
+  display: none;
 }
 
 .info-list li>span>span,
@@ -2134,11 +2154,6 @@ svg {
     padding: 64px 0 56px;
   }
 
-  .hero h1 {
-    font-size: clamp(26px, 8.4vw, 52px);
-    letter-spacing: -1.8px;
-  }
-
   .hero-lead {
     font-size: 15.5px;
   }
@@ -2191,6 +2206,77 @@ svg {
   }
 }
 
+/* ---------- Custom circle cursor ---------- */
+@media (hover: hover) and (pointer: fine) and (min-width: 900px) {
+  body,
+  body * {
+    cursor: none;
+  }
+
+  .cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    width: 30px;
+    height: 30px;
+    border: 1.5px solid #fff;
+    border-radius: 50%;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate3d(-100px, -100px, 0) translate(-50%, -50%);
+    transition:
+      width 0.25s ease,
+      height 0.25s ease,
+      opacity 0.2s ease;
+    /* White with difference blending: stays light over dark areas and
+       inverts to dark over light surfaces, so it works in both modes. */
+    mix-blend-mode: difference;
+    will-change: transform;
+  }
+
+  .cursor.is-visible {
+    opacity: 1;
+  }
+
+  .cursor.is-link {
+    width: 48px;
+    height: 48px;
+    animation: cursor-blink 0.9s ease-in-out infinite;
+  }
+
+  .cursor::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: #fff;
+    transform: translate(-50%, -50%);
+  }
+
+  @keyframes cursor-blink {
+
+    0%,
+    100% {
+      opacity: 1;
+    }
+
+    50% {
+      opacity: 0.15;
+    }
+  }
+}
+
+/* Phones and tablets keep the native cursor. */
+@media (hover: none), (pointer: coarse), (max-width: 899px) {
+  .cursor {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -2206,5 +2292,9 @@ svg {
   .reveal {
     opacity: 1;
     transform: none;
+  }
+
+  .cursor.is-link {
+    animation: none;
   }
 }
