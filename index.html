@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Ahmad Brothers</title>
   <meta name="description"
-    content="Ahmad Brothers is a software development studio in Pakistan, building reliable websites, mobile applications, and cloud solutions for businesses." />
-  <meta name="theme-color" content="#070d18" />
+    content="Ahmad Brothers is a software development studio in PAKISTAN, building reliable websites, mobile applications and cloud solutions for businesses." />
+  <meta name="theme-color" content="#050505" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -19,9 +19,29 @@
   <link rel="icon" type="image/png" sizes="512x512" href="images/favicon-512.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="images/favicon-180.png" />
   <link rel="stylesheet" href="styles.css" />
+  <noscript>
+    <style>
+      .site-loader {
+        display: none;
+      }
+    </style>
+  </noscript>
 </head>
 
 <body>
+  <!-- Start / loading animation -->
+  <div class="site-loader" id="site-loader" role="status" aria-label="Loading Ahmad Brothers">
+    <div class="loader-stage">
+      <div class="loader-orbit" aria-hidden="true">
+        <span style="--a: 0deg">→</span>
+        <span style="--a: 90deg">→</span>
+        <span style="--a: 180deg">→</span>
+        <span style="--a: 270deg">→</span>
+      </div>
+      <img class="loader-logo" src="images/logo.png" alt="" />
+    </div>
+  </div>
+
   <a class="skip-link" href="#main">Skip to content</a>
 
   <header class="site-header" id="top">
@@ -157,11 +177,6 @@
                 </svg>
               </a>
             </div>
-
-            <span class="globe-hint" aria-hidden="true">
-              <span class="globe-hint-desktop">Hover to orbit</span>
-              <span class="globe-hint-mobile">Tilt to orbit</span>
-            </span>
           </nav>
         </div>
       </section>
@@ -363,45 +378,31 @@
           </div>
 
           <div class="gear-stage">
-            <svg class="gear-chain" viewBox="0 0 1040 640" aria-hidden="true" focusable="false">
-              <defs>
-                <linearGradient id="chain-gradient" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0" stop-color="#38bdf8" />
-                  <stop offset="0.55" stop-color="#818cf8" />
-                  <stop offset="1" stop-color="#38bdf8" />
-                </linearGradient>
-              </defs>
-              <path class="chain-rail"
-                d="M 283.85 32.49 L 791.06 1.87 A 148.4 148.4 0 0 1 948.4 150 L 948.4 470 A 148.4 148.4 0 0 1 785.29 617.67 L 273.43 566.68 A 268 268 0 0 1 283.85 32.49 Z" />
-              <path class="chain-links"
-                d="M 283.85 32.49 L 791.06 1.87 A 148.4 148.4 0 0 1 948.4 150 L 948.4 470 A 148.4 148.4 0 0 1 785.29 617.67 L 273.43 566.68 A 268 268 0 0 1 283.85 32.49 Z" />
-            </svg>
-
             <article class="gear gear-large">
-              <svg class="gear-art" viewBox="0 0 560 560" aria-hidden="true" focusable="false">
+              <svg class="gear-art" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
                 <defs>
-                  <radialGradient id="gear-face-big" cx="36%" cy="28%" r="78%">
-                    <stop offset="0" stop-color="#1d2f4d" />
-                    <stop offset="0.55" stop-color="#111d31" />
-                    <stop offset="1" stop-color="#0a1322" />
+                  <radialGradient id="gear-face-big" cx="34%" cy="26%" r="82%">
+                    <stop offset="0" stop-color="#223a60" />
+                    <stop offset="0.52" stop-color="#111d31" />
+                    <stop offset="1" stop-color="#080f1b" />
                   </radialGradient>
                   <linearGradient id="gear-edge-big" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stop-color="#38bdf8" />
+                    <stop offset="0" stop-color="#67e8f9" />
                     <stop offset="0.5" stop-color="#818cf8" />
                     <stop offset="1" stop-color="#38bdf8" />
                   </linearGradient>
                 </defs>
-                <path class="gear-body"
-                  d="M 539.94 285.45 L 538.43 308.53 L 504.07 309.5 L 499.48 333.91 L 529.68 352.54 L 522.24 374.45 L 488.8 366.49 L 478.05 388.88 L 502.39 414.69 L 489.54 433.92 L 459.3 417.58 L 443.12 436.42 L 459.96 467.66 L 442.56 482.91 L 417.58 459.3 L 397.07 473.31 L 405.26 507.84 L 384.51 518.07 L 366.49 488.8 L 343.05 497.03 L 342.02 532.49 L 319.33 537.01 L 309.5 504.07 L 284.73 505.95 L 274.55 539.94 L 251.47 538.43 L 250.5 504.07 L 226.09 499.48 L 207.46 529.68 L 185.55 522.24 L 193.51 488.8 L 171.12 478.05 L 145.31 502.39 L 126.08 489.54 L 142.42 459.3 L 123.58 443.12 L 92.34 459.96 L 77.09 442.56 L 100.7 417.58 L 86.69 397.07 L 52.16 405.26 L 41.93 384.51 L 71.2 366.49 L 62.97 343.05 L 27.51 342.02 L 22.99 319.33 L 55.93 309.5 L 54.05 284.73 L 20.06 274.55 L 21.57 251.47 L 55.93 250.5 L 60.52 226.09 L 30.32 207.46 L 37.76 185.55 L 71.2 193.51 L 81.95 171.12 L 57.61 145.31 L 70.46 126.08 L 100.7 142.42 L 116.88 123.58 L 100.04 92.34 L 117.44 77.09 L 142.42 100.7 L 162.93 86.69 L 154.74 52.16 L 175.49 41.93 L 193.51 71.2 L 216.95 62.97 L 217.98 27.51 L 240.67 22.99 L 250.5 55.93 L 275.27 54.05 L 285.45 20.06 L 308.53 21.57 L 309.5 55.93 L 333.91 60.52 L 352.54 30.32 L 374.45 37.76 L 366.49 71.2 L 388.88 81.95 L 414.69 57.61 L 433.92 70.46 L 417.58 100.7 L 436.42 116.88 L 467.66 100.04 L 482.91 117.44 L 459.3 142.42 L 473.31 162.93 L 507.84 154.74 L 518.07 175.49 L 488.8 193.51 L 497.03 216.95 L 532.49 217.98 L 537.01 240.67 L 504.07 250.5 L 505.95 275.27 Z" />
-                <circle class="gear-groove" cx="280" cy="280" r="202" />
-                <circle class="gear-groove" cx="280" cy="280" r="168" />
+                <circle class="gear-disc" cx="200" cy="200" r="164" />
+                <path class="gear-teeth" d="M 182.86 36.90 L 188.83 6.32 A 194 194 0 0 1 211.17 6.32 L 217.14 36.90 A 164 164 0 0 1 239.68 40.87 L 255.75 14.18 A 194 194 0 0 1 276.74 21.82 L 271.89 52.60 A 164 164 0 0 1 291.71 64.04 L 315.94 44.46 A 194 194 0 0 1 333.05 58.81 L 317.97 86.08 A 164 164 0 0 1 332.68 103.60 L 362.15 93.49 A 194 194 0 0 1 373.31 112.83 L 349.82 133.30 A 164 164 0 0 1 357.65 154.80 L 388.80 155.37 A 194 194 0 0 1 392.68 177.37 L 363.60 188.56 A 164 164 0 0 1 363.60 211.44 L 392.68 222.63 A 194 194 0 0 1 388.80 244.63 L 357.65 245.20 A 164 164 0 0 1 349.82 266.70 L 373.31 287.17 A 194 194 0 0 1 362.15 306.51 L 332.68 296.40 A 164 164 0 0 1 317.97 313.92 L 333.05 341.19 A 194 194 0 0 1 315.94 355.54 L 291.71 335.96 A 164 164 0 0 1 271.89 347.40 L 276.74 378.18 A 194 194 0 0 1 255.75 385.82 L 239.68 359.13 A 164 164 0 0 1 217.14 363.10 L 211.17 393.68 A 194 194 0 0 1 188.83 393.68 L 182.86 363.10 A 164 164 0 0 1 160.32 359.13 L 144.25 385.82 A 194 194 0 0 1 123.26 378.18 L 128.11 347.40 A 164 164 0 0 1 108.29 335.96 L 84.06 355.54 A 194 194 0 0 1 66.95 341.19 L 82.03 313.92 A 164 164 0 0 1 67.32 296.40 L 37.85 306.51 A 194 194 0 0 1 26.69 287.17 L 50.18 266.70 A 164 164 0 0 1 42.35 245.20 L 11.20 244.63 A 194 194 0 0 1 7.32 222.63 L 36.40 211.44 A 164 164 0 0 1 36.40 188.56 L 7.32 177.37 A 194 194 0 0 1 11.20 155.37 L 42.35 154.80 A 164 164 0 0 1 50.18 133.30 L 26.69 112.83 A 194 194 0 0 1 37.85 93.49 L 67.32 103.60 A 164 164 0 0 1 82.03 86.08 L 66.95 58.81 A 194 194 0 0 1 84.06 44.46 L 108.29 64.04 A 164 164 0 0 1 128.11 52.60 L 123.26 21.82 A 194 194 0 0 1 144.25 14.18 L 160.32 40.87 A 164 164 0 0 1 182.86 36.90 Z" />
+                <circle class="gear-groove" cx="200" cy="200" r="150" />
+                <circle class="gear-groove" cx="200" cy="200" r="124" />
                 <g class="gear-bolts">
-                  <circle cx="480" cy="280" r="7" />
-                  <circle cx="380" cy="453.2" r="7" />
-                  <circle cx="180" cy="453.2" r="7" />
-                  <circle cx="80" cy="280" r="7" />
-                  <circle cx="180" cy="106.8" r="7" />
-                  <circle cx="380" cy="106.8" r="7" />
+                  <circle cx="200" cy="63" r="4.5" />
+                  <circle cx="318.65" cy="131.5" r="4.5" />
+                  <circle cx="318.65" cy="268.5" r="4.5" />
+                  <circle cx="200" cy="337" r="4.5" />
+                  <circle cx="81.35" cy="268.5" r="4.5" />
+                  <circle cx="81.35" cy="131.5" r="4.5" />
                 </g>
               </svg>
               <div class="gear-face">
@@ -418,31 +419,31 @@
               </div>
             </article>
 
-            <div class="chain-vertical" aria-hidden="true"></div>
-
             <article class="gear gear-small gear-mb">
-              <svg class="gear-art" viewBox="0 0 300 300" aria-hidden="true" focusable="false">
+              <svg class="gear-art" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
                 <defs>
-                  <radialGradient id="gear-face-small" cx="36%" cy="28%" r="78%">
-                    <stop offset="0" stop-color="#2a2144" />
-                    <stop offset="0.55" stop-color="#171327" />
-                    <stop offset="1" stop-color="#0c0a17" />
+                  <radialGradient id="gear-face-small" cx="34%" cy="26%" r="82%">
+                    <stop offset="0" stop-color="#2f2450" />
+                    <stop offset="0.52" stop-color="#191427" />
+                    <stop offset="1" stop-color="#0b0916" />
                   </radialGradient>
                   <linearGradient id="gear-edge-small" x1="0" y1="0" x2="1" y2="1">
                     <stop offset="0" stop-color="#f0abfc" />
                     <stop offset="0.5" stop-color="#818cf8" />
-                    <stop offset="1" stop-color="#f0abfc" />
+                    <stop offset="1" stop-color="#c084fc" />
                   </linearGradient>
                 </defs>
-                <path class="gear-body"
-                  d="M 299.93 154.71 L 297.96 174.63 L 275.54 174.97 L 269.74 195.24 L 286.71 211.73 L 277.28 229.38 L 256.43 221.11 L 243.31 237.62 L 252.68 259.35 L 237.21 272.04 L 221.11 256.43 L 202.67 266.66 L 203.02 290.32 L 183.87 296.13 L 174.97 275.54 L 154.02 277.94 L 145.29 299.93 L 125.37 297.96 L 125.03 275.54 L 104.76 269.74 L 88.27 286.71 L 70.62 277.28 L 78.89 256.43 L 62.38 243.31 L 40.65 252.68 L 27.96 237.21 L 43.57 221.11 L 33.34 202.67 L 9.68 203.02 L 3.87 183.87 L 24.46 174.97 L 22.06 154.02 L 0.07 145.29 L 2.04 125.37 L 24.46 125.03 L 30.26 104.76 L 13.29 88.27 L 22.72 70.62 L 43.57 78.89 L 56.69 62.38 L 47.32 40.65 L 62.79 27.96 L 78.89 43.57 L 97.33 33.34 L 96.98 9.68 L 116.13 3.87 L 125.03 24.46 L 145.98 22.06 L 154.71 0.07 L 174.63 2.04 L 174.97 24.46 L 195.24 30.26 L 211.73 13.29 L 229.38 22.72 L 221.11 43.57 L 237.62 56.69 L 259.35 47.32 L 272.04 62.79 L 256.43 78.89 L 266.66 97.33 L 290.32 96.98 L 296.13 116.13 L 275.54 125.03 L 277.94 145.98 Z" />
-                <circle class="gear-groove" cx="150" cy="150" r="107" />
+                <circle class="gear-disc" cx="200" cy="200" r="164" />
+                <path class="gear-teeth" d="M 182.86 36.90 L 188.83 6.32 A 194 194 0 0 1 211.17 6.32 L 217.14 36.90 A 164 164 0 0 1 239.68 40.87 L 255.75 14.18 A 194 194 0 0 1 276.74 21.82 L 271.89 52.60 A 164 164 0 0 1 291.71 64.04 L 315.94 44.46 A 194 194 0 0 1 333.05 58.81 L 317.97 86.08 A 164 164 0 0 1 332.68 103.60 L 362.15 93.49 A 194 194 0 0 1 373.31 112.83 L 349.82 133.30 A 164 164 0 0 1 357.65 154.80 L 388.80 155.37 A 194 194 0 0 1 392.68 177.37 L 363.60 188.56 A 164 164 0 0 1 363.60 211.44 L 392.68 222.63 A 194 194 0 0 1 388.80 244.63 L 357.65 245.20 A 164 164 0 0 1 349.82 266.70 L 373.31 287.17 A 194 194 0 0 1 362.15 306.51 L 332.68 296.40 A 164 164 0 0 1 317.97 313.92 L 333.05 341.19 A 194 194 0 0 1 315.94 355.54 L 291.71 335.96 A 164 164 0 0 1 271.89 347.40 L 276.74 378.18 A 194 194 0 0 1 255.75 385.82 L 239.68 359.13 A 164 164 0 0 1 217.14 363.10 L 211.17 393.68 A 194 194 0 0 1 188.83 393.68 L 182.86 363.10 A 164 164 0 0 1 160.32 359.13 L 144.25 385.82 A 194 194 0 0 1 123.26 378.18 L 128.11 347.40 A 164 164 0 0 1 108.29 335.96 L 84.06 355.54 A 194 194 0 0 1 66.95 341.19 L 82.03 313.92 A 164 164 0 0 1 67.32 296.40 L 37.85 306.51 A 194 194 0 0 1 26.69 287.17 L 50.18 266.70 A 164 164 0 0 1 42.35 245.20 L 11.20 244.63 A 194 194 0 0 1 7.32 222.63 L 36.40 211.44 A 164 164 0 0 1 36.40 188.56 L 7.32 177.37 A 194 194 0 0 1 11.20 155.37 L 42.35 154.80 A 164 164 0 0 1 50.18 133.30 L 26.69 112.83 A 194 194 0 0 1 37.85 93.49 L 67.32 103.60 A 164 164 0 0 1 82.03 86.08 L 66.95 58.81 A 194 194 0 0 1 84.06 44.46 L 108.29 64.04 A 164 164 0 0 1 128.11 52.60 L 123.26 21.82 A 194 194 0 0 1 144.25 14.18 L 160.32 40.87 A 164 164 0 0 1 182.86 36.90 Z" />
+                <circle class="gear-groove" cx="200" cy="200" r="150" />
+                <circle class="gear-groove" cx="200" cy="200" r="124" />
                 <g class="gear-bolts">
-                  <circle cx="260" cy="150" r="4.5" />
-                  <circle cx="184" cy="254.6" r="4.5" />
-                  <circle cx="61" cy="214.7" r="4.5" />
-                  <circle cx="61" cy="85.3" r="4.5" />
-                  <circle cx="184" cy="45.4" r="4.5" />
+                  <circle cx="200" cy="63" r="4.5" />
+                  <circle cx="318.65" cy="131.5" r="4.5" />
+                  <circle cx="318.65" cy="268.5" r="4.5" />
+                  <circle cx="200" cy="337" r="4.5" />
+                  <circle cx="81.35" cy="268.5" r="4.5" />
+                  <circle cx="81.35" cy="131.5" r="4.5" />
                 </g>
               </svg>
               <div class="gear-face">
@@ -467,31 +468,31 @@
               </div>
             </article>
 
-            <div class="chain-vertical" aria-hidden="true"></div>
-
             <article class="gear gear-small gear-oven">
-              <svg class="gear-art" viewBox="0 0 300 300" aria-hidden="true" focusable="false">
+              <svg class="gear-art" viewBox="0 0 400 400" aria-hidden="true" focusable="false">
                 <defs>
-                  <radialGradient id="gear-face-oven" cx="36%" cy="28%" r="78%">
-                    <stop offset="0" stop-color="#3a2a19" />
-                    <stop offset="0.55" stop-color="#241a10" />
-                    <stop offset="1" stop-color="#140e08" />
+                  <radialGradient id="gear-face-oven" cx="34%" cy="26%" r="82%">
+                    <stop offset="0" stop-color="#43301b" />
+                    <stop offset="0.52" stop-color="#261b10" />
+                    <stop offset="1" stop-color="#130d07" />
                   </radialGradient>
                   <linearGradient id="gear-edge-oven" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0" stop-color="#fbbf24" />
+                    <stop offset="0" stop-color="#fcd34d" />
                     <stop offset="0.5" stop-color="#f59e0b" />
                     <stop offset="1" stop-color="#fbbf24" />
                   </linearGradient>
                 </defs>
-                <path class="gear-body"
-                  d="M 299.93 154.71 L 297.96 174.63 L 275.54 174.97 L 269.74 195.24 L 286.71 211.73 L 277.28 229.38 L 256.43 221.11 L 243.31 237.62 L 252.68 259.35 L 237.21 272.04 L 221.11 256.43 L 202.67 266.66 L 203.02 290.32 L 183.87 296.13 L 174.97 275.54 L 154.02 277.94 L 145.29 299.93 L 125.37 297.96 L 125.03 275.54 L 104.76 269.74 L 88.27 286.71 L 70.62 277.28 L 78.89 256.43 L 62.38 243.31 L 40.65 252.68 L 27.96 237.21 L 43.57 221.11 L 33.34 202.67 L 9.68 203.02 L 3.87 183.87 L 24.46 174.97 L 22.06 154.02 L 0.07 145.29 L 2.04 125.37 L 24.46 125.03 L 30.26 104.76 L 13.29 88.27 L 22.72 70.62 L 43.57 78.89 L 56.69 62.38 L 47.32 40.65 L 62.79 27.96 L 78.89 43.57 L 97.33 33.34 L 96.98 9.68 L 116.13 3.87 L 125.03 24.46 L 145.98 22.06 L 154.71 0.07 L 174.63 2.04 L 174.97 24.46 L 195.24 30.26 L 211.73 13.29 L 229.38 22.72 L 221.11 43.57 L 237.62 56.69 L 259.35 47.32 L 272.04 62.79 L 256.43 78.89 L 266.66 97.33 L 290.32 96.98 L 296.13 116.13 L 275.54 125.03 L 277.94 145.98 Z" />
-                <circle class="gear-groove" cx="150" cy="150" r="107" />
+                <circle class="gear-disc" cx="200" cy="200" r="164" />
+                <path class="gear-teeth" d="M 182.86 36.90 L 188.83 6.32 A 194 194 0 0 1 211.17 6.32 L 217.14 36.90 A 164 164 0 0 1 239.68 40.87 L 255.75 14.18 A 194 194 0 0 1 276.74 21.82 L 271.89 52.60 A 164 164 0 0 1 291.71 64.04 L 315.94 44.46 A 194 194 0 0 1 333.05 58.81 L 317.97 86.08 A 164 164 0 0 1 332.68 103.60 L 362.15 93.49 A 194 194 0 0 1 373.31 112.83 L 349.82 133.30 A 164 164 0 0 1 357.65 154.80 L 388.80 155.37 A 194 194 0 0 1 392.68 177.37 L 363.60 188.56 A 164 164 0 0 1 363.60 211.44 L 392.68 222.63 A 194 194 0 0 1 388.80 244.63 L 357.65 245.20 A 164 164 0 0 1 349.82 266.70 L 373.31 287.17 A 194 194 0 0 1 362.15 306.51 L 332.68 296.40 A 164 164 0 0 1 317.97 313.92 L 333.05 341.19 A 194 194 0 0 1 315.94 355.54 L 291.71 335.96 A 164 164 0 0 1 271.89 347.40 L 276.74 378.18 A 194 194 0 0 1 255.75 385.82 L 239.68 359.13 A 164 164 0 0 1 217.14 363.10 L 211.17 393.68 A 194 194 0 0 1 188.83 393.68 L 182.86 363.10 A 164 164 0 0 1 160.32 359.13 L 144.25 385.82 A 194 194 0 0 1 123.26 378.18 L 128.11 347.40 A 164 164 0 0 1 108.29 335.96 L 84.06 355.54 A 194 194 0 0 1 66.95 341.19 L 82.03 313.92 A 164 164 0 0 1 67.32 296.40 L 37.85 306.51 A 194 194 0 0 1 26.69 287.17 L 50.18 266.70 A 164 164 0 0 1 42.35 245.20 L 11.20 244.63 A 194 194 0 0 1 7.32 222.63 L 36.40 211.44 A 164 164 0 0 1 36.40 188.56 L 7.32 177.37 A 194 194 0 0 1 11.20 155.37 L 42.35 154.80 A 164 164 0 0 1 50.18 133.30 L 26.69 112.83 A 194 194 0 0 1 37.85 93.49 L 67.32 103.60 A 164 164 0 0 1 82.03 86.08 L 66.95 58.81 A 194 194 0 0 1 84.06 44.46 L 108.29 64.04 A 164 164 0 0 1 128.11 52.60 L 123.26 21.82 A 194 194 0 0 1 144.25 14.18 L 160.32 40.87 A 164 164 0 0 1 182.86 36.90 Z" />
+                <circle class="gear-groove" cx="200" cy="200" r="150" />
+                <circle class="gear-groove" cx="200" cy="200" r="124" />
                 <g class="gear-bolts">
-                  <circle cx="260" cy="150" r="4.5" />
-                  <circle cx="184" cy="254.6" r="4.5" />
-                  <circle cx="61" cy="214.7" r="4.5" />
-                  <circle cx="61" cy="85.3" r="4.5" />
-                  <circle cx="184" cy="45.4" r="4.5" />
+                  <circle cx="200" cy="63" r="4.5" />
+                  <circle cx="318.65" cy="131.5" r="4.5" />
+                  <circle cx="318.65" cy="268.5" r="4.5" />
+                  <circle cx="200" cy="337" r="4.5" />
+                  <circle cx="81.35" cy="268.5" r="4.5" />
+                  <circle cx="81.35" cy="131.5" r="4.5" />
                 </g>
               </svg>
               <div class="gear-face">
@@ -675,7 +676,7 @@
           <img class="brand-logo" src="images/logo.png" alt="Ahmad Brothers logo" />
           <span class="brand-text">Ahmad <strong>Brothers</strong><small>Software Studio</small></span>
         </a>
-        <p class="footer-about">Designing and developing digital products with care, from Sialkot to the world.</p>
+        <p class="footer-about">Designing and developing digital products with care, from PAKISTAN to the world.</p>
       </div>
       <div class="footer-bottom">
         <span>© <span id="year">2026</span> Ahmad Brothers. All rights reserved.</span>

@@ -3,6 +3,79 @@
    ============================================================ */
 
 document.addEventListener("DOMContentLoaded", () => {
+  /* --- Start / loading animation --- */
+  const siteLoader = document.getElementById("site-loader");
+  const loaderLogo = siteLoader ? siteLoader.querySelector(".loader-logo") : null;
+  const navBrandLogo = document.querySelector(".site-header .brand-logo");
+
+  if (siteLoader && loaderLogo) {
+    document.documentElement.classList.add("loader-active");
+
+    // A reload can restore an old scroll position; reset it so the logo has a
+    // visible header to fly into.
+    if (window.scrollX || window.scrollY) {
+      const root = document.documentElement;
+      const previousBehavior = root.style.scrollBehavior;
+      root.style.scrollBehavior = "auto";
+      window.scrollTo(0, 0);
+      root.style.scrollBehavior = previousBehavior;
+    }
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+    const finishLoader = () => {
+      document.documentElement.classList.remove("loader-active");
+      siteLoader.remove();
+    };
+
+    const flyLogoToNav = () => {
+      if (!navBrandLogo) {
+        finishLoader();
+        return;
+      }
+
+      const from = loaderLogo.getBoundingClientRect();
+      const to = navBrandLogo.getBoundingClientRect();
+      if (!from.width || !to.width) {
+        finishLoader();
+        return;
+      }
+
+      const scale = to.width / from.width;
+      const navRadiusRaw = getComputedStyle(navBrandLogo).borderTopLeftRadius;
+      const navRadius = navRadiusRaw.endsWith("%")
+        ? (to.width * parseFloat(navRadiusRaw)) / 100
+        : parseFloat(navRadiusRaw) || 15;
+      const dx = (to.left + to.width / 2) - (from.left + from.width / 2);
+      const dy = (to.top + to.height / 2) - (from.top + from.height / 2);
+
+      siteLoader.classList.add("is-flying");
+
+      const flight = loaderLogo.animate(
+        [
+          { transform: "translate(0, 0) scale(1)", borderRadius: `${from.width / 2}px` },
+          {
+            transform: `translate(${dx}px, ${dy}px) scale(${scale})`,
+            borderRadius: `${navRadius / scale}px`
+          }
+        ],
+        {
+          duration: reduceMotion.matches ? 400 : 1000,
+          easing: "cubic-bezier(0.65, 0, 0.35, 1)",
+          fill: "forwards"
+        }
+      );
+
+      flight.finished.then(finishLoader).catch(finishLoader);
+    };
+
+    window.setTimeout(flyLogoToNav, reduceMotion.matches ? 200 : 2000);
+
+    // Safety net: never leave the page scroll-locked if the flight animation
+    // is interrupted by the browser.
+    window.setTimeout(finishLoader, 3600);
+  }
+
   /* --- Page navigation (left/right slider) --- */
   const track = document.getElementById("pages-track");
   const viewport = document.getElementById("main");
@@ -75,6 +148,64 @@ document.addEventListener("DOMContentLoaded", () => {
         navToggle.setAttribute("aria-label", "Open menu");
       });
     });
+  }
+
+  /* --- Collapsing mobile header --- */
+  const siteHeader = document.querySelector(".site-header");
+  const mobileHeader = window.matchMedia("(max-width: 860px)");
+
+  if (siteHeader) {
+    let lastHeaderY = window.scrollY;
+    let headerTravel = 0;
+    let headerFrame = 0;
+
+    const menuIsOpen = () => Boolean(nav && nav.classList.contains("open"));
+
+    const showHeaderBrand = () => {
+      siteHeader.classList.remove("nav-compact");
+      headerTravel = 0;
+    };
+
+    const updateHeader = () => {
+      headerFrame = 0;
+      const y = Math.max(0, window.scrollY);
+      const delta = y - lastHeaderY;
+      lastHeaderY = y;
+
+      /* Keep the full bar near the top or while the menu is open. */
+      if (!mobileHeader.matches || menuIsOpen() || y <= 88) {
+        showHeaderBrand();
+        return;
+      }
+
+      headerTravel = delta > 0
+        ? Math.max(0, headerTravel) + delta
+        : Math.min(0, headerTravel) + delta;
+
+      if (headerTravel > 24) {
+        siteHeader.classList.add("nav-compact");
+        headerTravel = 0;
+      } else if (headerTravel < -16) {
+        showHeaderBrand();
+      }
+    };
+
+    window.addEventListener("scroll", () => {
+      if (!mobileHeader.matches) return;
+      if (!headerFrame) headerFrame = window.requestAnimationFrame(updateHeader);
+    }, { passive: true });
+
+    mobileHeader.addEventListener("change", () => {
+      lastHeaderY = window.scrollY;
+      showHeaderBrand();
+    });
+
+    /* Opening the menu always restores the site name. */
+    if (navToggle) {
+      navToggle.addEventListener("click", () => {
+        if (menuIsOpen()) showHeaderBrand();
+      });
+    }
   }
 
   /* --- Scroll reveal (fires as each page slides into view) --- */
@@ -192,36 +323,66 @@ document.addEventListener("DOMContentLoaded", () => {
 
     applySpin();
 
-    /* Desktop: keep the orbit turning while the pointer is over the globe. */
-    const setHover = (active) => {
+    /* Desktop: the service orbit turns continuously and pauses while the
+       pointer is over the globe so the links are easy to read and click. */
+    const setPaused = (paused) => {
       if (!globeHover.matches || reduceMotion.matches) return;
 
-      if (active) {
+      if (paused) {
+        targetSpeed = 0;
+        autoSpeed = 0;
+        velocity = 0;
+        globe.classList.add("is-paused");
+      } else {
         if (globe.contains(document.activeElement)) return;
         targetSpeed = 13;
-        globe.classList.add("is-spinning");
+        globe.classList.remove("is-paused");
         startLoop();
-      } else {
-        targetSpeed = 0;
-        globe.classList.remove("is-spinning");
       }
     };
 
+    const startAutoSpin = () => {
+      if (!globeHover.matches || reduceMotion.matches) return;
+      setPaused(globe.matches(":hover"));
+    };
+
+    const stopAutoSpin = () => {
+      targetSpeed = 0;
+      autoSpeed = 0;
+      velocity = 0;
+      globe.classList.remove("is-paused");
+    };
+
     globe.addEventListener("pointerenter", (event) => {
-      if (event.pointerType === "mouse") setHover(true);
+      if (event.pointerType === "mouse") setPaused(true);
     });
 
     globe.addEventListener("pointerleave", (event) => {
-      if (event.pointerType === "mouse") setHover(false);
+      if (event.pointerType === "mouse") setPaused(false);
     });
 
-    /* Pause the motion while a link has keyboard focus. */
+    /* Pause the motion while a link has keyboard focus, then resume. */
     globe.addEventListener("focusin", () => {
       targetSpeed = 0;
       autoSpeed = 0;
       velocity = 0;
-      globe.classList.remove("is-spinning");
+      if (globeHover.matches) globe.classList.add("is-paused");
     });
+
+    globe.addEventListener("focusout", () => {
+      window.setTimeout(() => {
+        if (globe.contains(document.activeElement)) return;
+        if (globe.matches(":hover")) return;
+        setPaused(false);
+      }, 0);
+    });
+
+    globeHover.addEventListener("change", () => {
+      if (globeHover.matches) startAutoSpin();
+      else stopAutoSpin();
+    });
+
+    startAutoSpin();
 
     /* gamma is the device's left/right tilt: positive tilts right. */
     const onDeviceTilt = (event) => {
@@ -266,14 +427,15 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     reduceMotion.addEventListener("change", (event) => {
-      if (!event.matches) return;
-      targetSpeed = 0;
-      autoSpeed = 0;
-      velocity = 0;
+      if (!event.matches) {
+        startAutoSpin();
+        return;
+      }
+
+      stopAutoSpin();
       tiltActive = false;
       tiltBase = null;
       tiltCenter = null;
-      globe.classList.remove("is-spinning");
     });
   }
 

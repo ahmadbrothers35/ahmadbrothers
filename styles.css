@@ -4,9 +4,9 @@
    ============================================================ */
 
 :root {
-  --bg: #070d18;
-  --bg-soft: #0b1423;
-  --surface: #101b2d;
+  --bg: #050505;
+  --bg-soft: #0a0a0a;
+  --surface: #101210;
   --border: rgba(148, 163, 184, 0.14);
   --text: #e8eef9;
   --muted: #9aa9c0;
@@ -25,15 +25,14 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 112px;
+  /* Keep the gutter while the start animation locks scrolling, so the layout
+     does not jump when the scrollbar comes back. */
+  scrollbar-gutter: stable;
 }
 
 body {
   margin: 0;
-  background:
-    radial-gradient(ellipse 55% 55% at 78% 18%, rgba(56, 189, 248, 0.13), transparent 70%),
-    radial-gradient(ellipse 45% 50% at 12% 80%, rgba(129, 140, 248, 0.11), transparent 70%),
-    var(--bg);
-  background-attachment: fixed;
+  background: var(--bg);
   color: var(--text);
   font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   line-height: 1.65;
@@ -89,8 +88,128 @@ svg {
   top: 12px;
 }
 
+/* ---------- Start / loading animation ---------- */
+html.loader-active,
+html.loader-active body {
+  overflow: hidden;
+}
+
+.site-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+.site-loader::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #000;
+  transition: opacity 0.45s ease 0.08s;
+}
+
+.site-loader.is-flying {
+  pointer-events: none;
+}
+
+.site-loader.is-flying::before {
+  opacity: 0;
+}
+
+.loader-stage {
+  position: relative;
+  width: 300px;
+  height: 300px;
+}
+
+.loader-logo {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  background: #050505;
+  box-shadow:
+    0 0 70px rgba(56, 189, 248, 0.22),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  will-change: transform, border-radius;
+}
+
+.loader-orbit {
+  --orbit: 380px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--orbit);
+  height: var(--orbit);
+  margin: calc(var(--orbit) / -2) 0 0 calc(var(--orbit) / -2);
+  border-radius: 50%;
+  animation: loader-spin 2.4s linear infinite;
+  transition: opacity 0.25s ease;
+  pointer-events: none;
+}
+
+.loader-orbit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px dashed rgba(103, 232, 249, 0.22);
+  border-radius: 50%;
+}
+
+.loader-orbit span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  margin: -11px;
+  color: #a5f3fc;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1;
+  text-shadow: 0 0 12px rgba(56, 189, 248, 0.6);
+  transform: rotate(var(--a)) translateY(calc(var(--orbit) / -2));
+}
+
+.site-loader.is-flying .loader-orbit {
+  opacity: 0;
+}
+
+@keyframes loader-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 480px) {
+  .loader-orbit {
+    --orbit: 340px;
+  }
+}
+
+@media (max-width: 360px) {
+  .loader-orbit {
+    --orbit: 288px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .loader-orbit {
+    animation: none;
+  }
+}
+
 /* ---------- Pages (horizontal slider) ---------- */
 .pages-viewport {
+  position: relative;
+  z-index: 1;
   overflow: hidden;
   width: 100%;
 }
@@ -161,12 +280,10 @@ svg {
   z-index: 50;
   width: min(calc(100% - 40px), 1240px);
   margin: 12px auto 0;
-  /* Same fixed background as the page, so the bar blends into it. */
-  background:
-    radial-gradient(ellipse 55% 55% at 78% 18%, rgba(56, 189, 248, 0.13), transparent 70%),
-    radial-gradient(ellipse 45% 50% at 12% 80%, rgba(129, 140, 248, 0.11), transparent 70%),
-    var(--bg);
-  background-attachment: fixed;
+  /* Translucent jet-black bar so the page can glow through it. */
+  background: rgba(5, 5, 5, 0.76);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   border: 1px solid var(--border);
   border-radius: 20px;
 }
@@ -389,21 +506,114 @@ svg {
   font-size: 14px;
   font-weight: 700;
   cursor: pointer;
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.25s ease;
 }
 
 .btn:hover {
   transform: translateY(-2px);
 }
 
+/* Home hero CTA: transparent outline that fills with the brand gradient. */
 .btn-primary {
-  background: linear-gradient(135deg, #67e8f9, #818cf8);
-  color: #06111f;
-  box-shadow: 0 12px 30px rgba(56, 189, 248, 0.2);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-color: rgba(103, 232, 249, 0.5);
+  background: transparent;
+  color: #d9f6ff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 0 rgba(56, 189, 248, 0);
 }
 
-.btn-primary:hover {
-  box-shadow: 0 16px 36px rgba(56, 189, 248, 0.3);
+.btn-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(135deg, #67e8f9, #818cf8);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -60%;
+  width: 45%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  opacity: 0;
+  transform: skewX(-20deg);
+  pointer-events: none;
+}
+
+.btn-primary span {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  flex: none;
+  border: 1px solid rgba(217, 246, 255, 0.4);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 12px;
+  line-height: 1;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.btn-primary:hover,
+.btn-primary:focus-visible {
+  border-color: transparent;
+  color: #06111f;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 16px 38px rgba(56, 189, 248, 0.32),
+    0 0 0 4px rgba(56, 189, 248, 0.08);
+}
+
+.btn-primary:hover::before,
+.btn-primary:focus-visible::before {
+  opacity: 1;
+}
+
+.btn-primary:hover::after,
+.btn-primary:focus-visible::after {
+  animation: btn-sheen 0.75s ease;
+}
+
+.btn-primary:hover span,
+.btn-primary:focus-visible span {
+  transform: translateX(4px);
+  border-color: rgba(6, 17, 31, 0.35);
+  background: rgba(6, 17, 31, 0.08);
+}
+
+@keyframes btn-sheen {
+  0% {
+    opacity: 0;
+    transform: translateX(0) skewX(-20deg);
+  }
+
+  22% {
+    opacity: 0.9;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(360%) skewX(-20deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary:hover::after,
+  .btn-primary:focus-visible::after {
+    animation: none;
+  }
 }
 
 .btn-ghost {
@@ -470,7 +680,7 @@ svg {
 
 /* ---------- Hero globe ---------- */
 .hero-globe {
-  --globe-size: min(84vw, 430px);
+  --globe-size: min(calc(84vw + 100px), 530px);
   --orbit: calc(var(--globe-size) * 0.43);
   --spin: -12deg;
   position: relative;
@@ -513,6 +723,11 @@ svg {
   to {
     transform: rotate(360deg);
   }
+}
+
+/* Desktop: hovering the globe pauses its idle drift as well as the orbit. */
+.hero-globe.is-paused .globe-drift {
+  animation-play-state: paused;
 }
 
 /* Earth map surface */
@@ -593,31 +808,6 @@ svg {
   .globe-drift {
     animation: none;
   }
-}
-
-.globe-hint {
-  position: absolute;
-  bottom: -26px;
-  left: 50%;
-  z-index: 5;
-  transform: translateX(-50%);
-  font-family: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
-  font-size: 8px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--muted);
-  white-space: nowrap;
-  opacity: 0.65;
-  transition: opacity 0.4s ease;
-  pointer-events: none;
-}
-
-.hero-globe.is-spinning .globe-hint {
-  opacity: 0.25;
-}
-
-.globe-hint-mobile {
-  display: none;
 }
 
 .globe-orbit-ring {
@@ -703,7 +893,7 @@ svg {
 }
 
 /* Small screens: the globe sits behind the hero copy as a backdrop. */
-@media (max-width: 899px) {
+@media (max-width: 899.98px) {
   .page.hero {
     /* Fill the phone screen so the hero isn't cut short by the footer.
        98px is the sticky header's occupied height. */
@@ -740,11 +930,12 @@ svg {
   }
 
   .hero-globe {
-    --globe-size: min(88vw, 440px);
+    --globe-size: min(calc(88vw + 100px), 540px);
     position: absolute;
-    inset: 0;
+    top: 50%;
+    left: 50%;
     z-index: 0;
-    margin: auto;
+    margin: calc(var(--globe-size) / -2) 0 0 calc(var(--globe-size) / -2);
     pointer-events: none;
   }
 
@@ -779,14 +970,18 @@ svg {
   }
 
   .hero-globe .globe-link span,
-  .globe-link-arrow,
-  .globe-hint {
+  .globe-link-arrow {
     display: none;
   }
 }
 
 /* Two columns on desktop: copy left, globe right. */
 @media (min-width: 900px) {
+  /* Trim the desktop home page height without shrinking the globe. */
+  .page.hero {
+    padding: 56px 0;
+  }
+
   .hero-grid {
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
     gap: clamp(24px, 4vw, 56px);
@@ -807,8 +1002,29 @@ svg {
   }
 
   .hero-globe {
-    --globe-size: clamp(330px, 30vw, 500px);
+    --globe-size: clamp(430px, calc(30vw + 100px), 600px);
     margin-top: 0;
+  }
+}
+
+/* Keep the full desktop nav inside the bar on narrow laptops/tablets. */
+@media (min-width: 860.02px) and (max-width: 1020px) {
+  .site-header .brand {
+    gap: 10px;
+  }
+
+  .site-header .brand-logo {
+    width: 48px;
+    height: 48px;
+    border-radius: 13px;
+  }
+
+  .primary-nav {
+    gap: 0;
+  }
+
+  .nav-link {
+    padding-inline: 8px;
   }
 }
 
@@ -870,6 +1086,7 @@ svg {
 
 .service-card {
   padding: 30px;
+  text-align: center;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   background: linear-gradient(160deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.012));
@@ -887,7 +1104,7 @@ svg {
   place-items: center;
   width: 48px;
   height: 48px;
-  margin-bottom: 20px;
+  margin: 0 auto 20px;
   border-radius: 14px;
   background: rgba(56, 189, 248, 0.11);
   color: var(--accent);
@@ -1297,49 +1514,13 @@ svg {
   margin-top: 12px;
 }
 
-/* --- Stage: three gears joined by a moving chain --- */
+/* --- Stage: three interlocking gears --- */
 .gear-stage {
   position: relative;
   width: 100%;
-  max-width: 680px;
-  aspect-ratio: 1040 / 640;
-  margin: 30px auto 0;
-}
-
-.gear-chain {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-  z-index: 3;
-  pointer-events: none;
-}
-
-.chain-rail,
-.chain-links {
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.chain-rail {
-  stroke: rgba(148, 163, 184, 0.26);
-  stroke-width: 15;
-}
-
-.chain-links {
-  stroke: url(#chain-gradient);
-  stroke-width: 12;
-  stroke-dasharray: 18 14;
-  animation: chain-move 1.35s linear infinite;
-  filter: drop-shadow(0 4px 7px rgba(0, 0, 0, 0.4));
-}
-
-@keyframes chain-move {
-  to {
-    stroke-dashoffset: -32;
-  }
+  max-width: 960px;
+  aspect-ratio: 1040 / 520;
+  margin: 36px auto 0;
 }
 
 /* --- Gears --- */
@@ -1349,23 +1530,44 @@ svg {
   aspect-ratio: 1 / 1;
 }
 
+/* Soft coloured halo that lifts each gear off the background. */
+.gear::before {
+  content: "";
+  position: absolute;
+  inset: 2%;
+  z-index: -1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.17), transparent 68%);
+  filter: blur(28px);
+  pointer-events: none;
+}
+
 .gear-large {
-  width: 50%;
-  left: 3.85%;
-  top: 6.25%;
+  width: 36.54%;
+  left: 6.73%;
+  top: 16.35%;
 }
 
 .gear-small {
-  width: 27%;
-  left: 63.42%;
+  width: 28.85%;
 }
 
 .gear-mb {
-  top: 51.5%;
+  left: 40%;
+  top: 4.81%;
 }
 
 .gear-oven {
-  top: 1.5%;
+  left: 64.42%;
+  top: 35.58%;
+}
+
+.gear-mb::before {
+  background: radial-gradient(circle at 50% 50%, rgba(240, 171, 252, 0.15), transparent 68%);
+}
+
+.gear-oven::before {
+  background: radial-gradient(circle at 50% 50%, rgba(251, 191, 36, 0.13), transparent 68%);
 }
 
 .gear-art {
@@ -1375,18 +1577,18 @@ svg {
   height: 100%;
   overflow: visible;
   transform-origin: 50% 50%;
-  animation: gear-turn 46s linear infinite;
+  animation: gear-turn 72s linear infinite;
   will-change: transform;
 }
 
 .gear-small .gear-art {
-  animation-duration: 27s;
+  animation-duration: 56s;
   animation-direction: reverse;
 }
 
+/* MB drives the oven gear, so both turn the same way at the same speed. */
 .gear-oven .gear-art {
-  animation-duration: 27s;
-  animation-direction: reverse;
+  animation-direction: normal;
 }
 
 @keyframes gear-turn {
@@ -1395,26 +1597,39 @@ svg {
   }
 }
 
-.gear-body {
+.gear-disc {
+  fill: url(#gear-face-big);
+}
+
+.gear-teeth {
   fill: url(#gear-face-big);
   stroke: url(#gear-edge-big);
-  stroke-width: 2.5;
+  stroke-width: 2.6;
+  stroke-linejoin: round;
 }
 
-.gear-small .gear-body {
+.gear-small .gear-disc,
+.gear-small .gear-teeth {
   fill: url(#gear-face-small);
-  stroke: url(#gear-edge-small);
-  stroke-width: 2;
 }
 
-.gear-oven .gear-body {
+.gear-small .gear-teeth {
+  stroke: url(#gear-edge-small);
+  stroke-width: 2.2;
+}
+
+.gear-oven .gear-disc,
+.gear-oven .gear-teeth {
   fill: url(#gear-face-oven);
+}
+
+.gear-oven .gear-teeth {
   stroke: url(#gear-edge-oven);
 }
 
 .gear-groove {
   fill: none;
-  stroke: rgba(148, 163, 184, 0.16);
+  stroke: rgba(148, 163, 184, 0.14);
   stroke-width: 1.5;
 }
 
@@ -1434,7 +1649,7 @@ svg {
 
 .gear-face {
   position: absolute;
-  inset: 7%;
+  inset: 9%;
   display: grid;
   place-items: center;
   text-align: center;
@@ -1447,7 +1662,7 @@ svg {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  opacity: 0.14;
+  opacity: 0.11;
   filter: grayscale(1) contrast(1.2);
   mix-blend-mode: screen;
   transform: scale(1.04);
@@ -1477,7 +1692,7 @@ svg {
   object-position: 50% 0;
   transform-origin: 50% 23%;
   transform: scale(3.2);
-  opacity: 0.45;
+  opacity: 0.34;
   filter: saturate(1.05) contrast(1.05);
   pointer-events: none;
   user-select: none;
@@ -1503,7 +1718,7 @@ svg {
   left: 50%;
   width: 94%;
   height: auto;
-  opacity: 0.22;
+  opacity: 0.16;
   transform: translate(-50%, -50%);
   filter: drop-shadow(0 12px 30px rgba(129, 140, 248, 0.3));
   pointer-events: none;
@@ -1518,7 +1733,7 @@ svg {
 .gear-copy {
   position: relative;
   z-index: 2;
-  width: 68%;
+  width: 66%;
 }
 
 .gear-tag {
@@ -1608,14 +1823,8 @@ svg {
   font-weight: 700;
 }
 
-.chain-vertical {
-  display: none;
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .gear-art,
-  .chain-links,
-  .chain-vertical {
+  .gear-art {
     animation: none;
   }
 }
@@ -1726,12 +1935,12 @@ svg {
 
 /* ---------- Contact ---------- */
 .contact-wrap {
-  max-width: 820px;
+  max-width: 860px;
   text-align: center;
 }
 
 .contact-info {
-  max-width: 820px;
+  max-width: 860px;
   margin-inline: auto;
 }
 
@@ -1919,11 +2128,94 @@ svg {
   color: var(--accent);
 }
 
+/* Larger contact cards on desktop displays. */
+@media (min-width: 900px) {
+  .info-list {
+    gap: 17px;
+    max-width: 860px;
+    margin-top: 30px;
+  }
+
+  .info-list li {
+    gap: 7px;
+    padding: 16px 12px;
+    border-radius: 14px;
+  }
+
+  .info-list li>a {
+    padding: 16px 12px;
+  }
+
+  .info-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+  }
+
+  .info-icon svg {
+    width: 26px;
+    height: 26px;
+  }
+
+  .info-list strong {
+    margin-bottom: 2px;
+    font-size: 14px;
+  }
+
+  .info-list li>span>span,
+  .info-list li>a>span>span {
+    font-size: 12.5px;
+  }
+}
+
+/* Compact contact cards on phones and tablets. */
+@media (max-width: 899.98px) {
+  .info-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    max-width: 325px;
+    margin-top: 14px;
+  }
+
+  .info-list li {
+    gap: 3px;
+    padding: 6px 4px;
+    border-radius: 7px;
+  }
+
+  .info-list li>a {
+    padding: 6px 4px;
+  }
+
+  .info-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+  }
+
+  .info-icon svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .info-list strong {
+    font-size: 10px;
+  }
+
+  .info-list li>span>span,
+  .info-list li>a>span>span {
+    font-size: 9px;
+    text-wrap: balance;
+  }
+}
+
 /* ---------- Footer ---------- */
 .site-footer {
+  position: relative;
+  z-index: 1;
   padding: 56px 0 24px;
   border-top: 1px solid var(--border);
-  background: #050a13;
+  background: transparent;
   text-align: center;
 }
 
@@ -1991,36 +2283,32 @@ svg {
     align-items: center;
     aspect-ratio: auto;
     max-width: 520px;
-    margin: 0 auto;
-    padding: 26px 0 0;
-  }
-
-  .gear-chain {
-    display: none;
+    margin: 28px auto 0;
+    padding: 0;
   }
 
   .gear {
     position: relative;
-    left: 0;
-    top: 0;
+    left: auto;
+    top: auto;
   }
 
   .gear-large {
-    width: min(82vw, 400px);
+    width: min(84vw, 380px);
   }
 
   .gear-small {
-    width: min(56vw, 272px);
-    margin-top: 16px;
+    width: min(64vw, 292px);
+    margin-top: -4.2%;
   }
 
   .gear-copy {
-    width: 72%;
+    width: 70%;
   }
 
   .gear-copy h3 {
     margin: 6px 0 8px;
-    font-size: clamp(15px, 4vw, 19px);
+    font-size: clamp(15px, 4vw, 20px);
   }
 
   .gear-copy p {
@@ -2029,11 +2317,11 @@ svg {
   }
 
   .gear-small .gear-copy h3 {
-    font-size: clamp(13px, 3.5vw, 15.5px);
+    font-size: clamp(13px, 3.4vw, 16px);
   }
 
   .gear-small .gear-copy p {
-    font-size: clamp(9px, 2.2vw, 10px);
+    font-size: clamp(9px, 2.2vw, 10.5px);
   }
 
   .gear-btn {
@@ -2041,30 +2329,55 @@ svg {
     padding: 9px 16px;
     font-size: 12px;
   }
-
-  .chain-vertical {
-    display: block;
-    width: 22px;
-    height: 44px;
-    margin-top: 16px;
-    border-radius: 12px;
-    background: repeating-linear-gradient(to bottom,
-        rgba(56, 189, 248, 0.75) 0 8px,
-        transparent 8px 16px);
-    box-shadow:
-      inset 2px 0 0 rgba(148, 163, 184, 0.25),
-      inset -2px 0 0 rgba(148, 163, 184, 0.25);
-    animation: chain-drop 1.2s linear infinite;
-  }
-
-  @keyframes chain-drop {
-    to {
-      background-position-y: 16px;
-    }
-  }
 }
 
 @media (max-width: 860px) {
+  /* Keep the sticky header as a transparent full-width shell and let the
+     inner bar do the shrinking, so the mobile menu keeps its full width. */
+  .site-header {
+    width: 100%;
+    margin: 12px 0 0;
+    border: 0;
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    pointer-events: none;
+  }
+
+  .site-header .nav-inner {
+    width: min(calc(100% - 40px), 1240px);
+    margin-inline: auto;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: rgba(5, 5, 5, 0.92);
+    pointer-events: auto;
+    transition: width 0.35s cubic-bezier(0.22, 0.9, 0.3, 1);
+  }
+
+  .site-header .brand {
+    transition: gap 0.32s ease;
+  }
+
+  .site-header .brand-text {
+    max-width: 240px;
+    overflow: hidden;
+    transition: max-width 0.32s ease, opacity 0.22s ease, transform 0.32s ease;
+  }
+
+  .site-header.nav-compact .nav-inner {
+    width: min(calc(100% - 40px), 172px);
+  }
+
+  .site-header.nav-compact .brand {
+    gap: 0;
+  }
+
+  .site-header.nav-compact .brand-text {
+    max-width: 0;
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+
   .nav-toggle {
     display: grid;
   }
@@ -2073,15 +2386,15 @@ svg {
     display: none;
     position: absolute;
     top: calc(100% + 8px);
-    left: 16px;
-    right: 16px;
+    left: 36px;
+    right: 36px;
     flex-direction: column;
     align-items: stretch;
     gap: 4px;
     padding: 10px;
     border: 1px solid var(--border);
     border-radius: 16px;
-    background: rgba(11, 20, 35, 0.97);
+    background: rgba(5, 5, 5, 0.97);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
     box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
@@ -2166,7 +2479,13 @@ svg {
 
   .info-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: 560px;
+    max-width: 305px;
+  }
+}
+
+@media (max-width: 480px) {
+  .info-list {
+    max-width: 265px;
   }
 }
 
@@ -2194,9 +2513,13 @@ svg {
     border-radius: 12px;
   }
 
+  .site-header.nav-compact .nav-inner {
+    width: min(calc(100% - 40px), 150px);
+  }
+
   .info-list {
-    grid-template-columns: 1fr;
-    max-width: 320px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 285px;
   }
 
   .service-card,
@@ -2217,7 +2540,8 @@ svg {
     position: fixed;
     top: 0;
     left: 0;
-    z-index: 9999;
+    /* Above the start animation so the pointer never disappears. */
+    z-index: 10001;
     width: 30px;
     height: 30px;
     border: 1.5px solid #fff;
