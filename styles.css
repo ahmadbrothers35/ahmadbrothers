@@ -262,8 +262,29 @@ html.loader-active body {
   border-block: 0;
 }
 
-@media (prefers-reduced-motion: reduce) {
+/* Phones and tablets: every page sits in normal flow, top to bottom,
+   and the visitor scrolls vertically between them. */
+@media (max-width: 899.98px) {
+  .pages-viewport {
+    height: auto !important;
+  }
+
   .pages-track {
+    flex-direction: column;
+    align-items: stretch;
+    transform: none !important;
+    transition: none;
+    will-change: auto;
+  }
+
+  .page {
+    flex: 0 0 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pages-track,
+  .pages-viewport {
     transition: none;
   }
 }
@@ -844,14 +865,11 @@ html.loader-active body {
   }
 
   .hero h1 {
-    font-size: clamp(32px, 10.6vw, 64px);
+    margin-top: 44px;
+    /* Keep the whole "that grow businesses." line on one line. */
+    font-size: clamp(26px, 9.5vw, 64px);
     line-height: 1.16;
     letter-spacing: -2.1px;
-  }
-
-  /* Phones: break "businesses." onto its own line. */
-  .hero-break {
-    display: block;
   }
 
   .hero-grid {
@@ -2102,43 +2120,46 @@ html.loader-active body {
   }
 }
 
-/* Compact contact cards on phones and tablets. */
+/* Contact cards on phones and tablets. */
 @media (max-width: 899.98px) {
   .info-list {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-    max-width: 325px;
-    margin-top: 14px;
+    gap: 12px;
+    max-width: 360px;
+    margin-top: 18px;
   }
 
   .info-list li {
-    gap: 3px;
-    padding: 6px 4px;
-    border-radius: 7px;
+    gap: 6px;
+    padding: 12px 8px;
+    border-radius: 11px;
   }
 
   .info-list li>a {
-    padding: 6px 4px;
+    padding: 12px 8px;
   }
 
   .info-icon {
-    width: 28px;
-    height: 28px;
-    border-radius: 7px;
+    width: 43px;
+    height: 43px;
+    border-radius: 11px;
   }
 
   .info-icon svg {
-    width: 13px;
-    height: 13px;
+    width: 20px;
+    height: 20px;
   }
 
   .info-list strong {
-    font-size: 10px;
+    margin-bottom: 2px;
+    font-size: 15px;
+    line-height: 1.25;
   }
 
   .info-list li>span>span,
   .info-list li>a>span>span {
-    font-size: 9px;
+    font-size: 15px;
+    line-height: 1.35;
     text-wrap: balance;
   }
 }
@@ -2484,17 +2505,6 @@ html.loader-active body {
   .team-grid {
     grid-template-columns: 1fr;
   }
-
-  .info-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: 305px;
-  }
-}
-
-@media (max-width: 480px) {
-  .info-list {
-    max-width: 265px;
-  }
 }
 
 @media (max-width: 420px) {
@@ -2523,11 +2533,6 @@ html.loader-active body {
 
   .site-header.nav-compact .nav-inner {
     width: min(calc(100% - 40px), 150px);
-  }
-
-  .info-list {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    max-width: 285px;
   }
 
   .service-card,

@@ -387,31 +387,69 @@ document.addEventListener("DOMContentLoaded", () => {
   let currentIndex = 0;
   let animating = false;
 
-  const syncViewportHeight = () => {
-    const page = pages[currentIndex];
-    if (page && viewport) {
-      viewport.style.height = `${page.offsetHeight}px`;
+  /* Desktop is a horizontal page slider. Phones and tablets show every
+     page stacked top to bottom and scroll between them. */
+  const mobilePages = window.matchMedia("(max-width: 899.98px)");
+
+  const setActiveLink = (pageName) => {
+    navLinks.forEach((link) => {
+      link.classList.toggle("active", link.dataset.page === pageName);
+    });
+  };
+
+  const scrollToPage = (page) => {
+    const header = document.querySelector(".site-header");
+    const headerOffset = (header ? Math.max(0, header.getBoundingClientRect().bottom) : 0) + 24;
+    const top = page.getBoundingClientRect().top + window.scrollY - headerOffset;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    window.scrollTo({
+      top: Math.max(0, top),
+      behavior: reduceMotion ? "auto" : "smooth",
+    });
+  };
+
+  const syncPageLayout = () => {
+    if (!viewport) return;
+
+    /* Mobile pages live in normal document flow, so let the viewport
+       grow with them and clear any desktop slider transform. */
+    if (mobilePages.matches) {
+      viewport.style.height = "";
+      if (track) track.style.transform = "";
+      return;
     }
+
+    const page = pages[currentIndex];
+    if (!page) return;
+
+    viewport.style.height = `${page.offsetHeight}px`;
+    if (track) track.style.transform = `translateX(-${currentIndex * 100}%)`;
   };
 
   const goToPage = (pageName) => {
     const target = pagesById[pageName];
-    if (!target || animating) return;
+    if (!target) return;
 
     const targetIndex = pages.indexOf(target);
-    if (targetIndex === currentIndex) return;
+
+    if (mobilePages.matches) {
+      currentIndex = targetIndex;
+      setActiveLink(pageName);
+      scrollToPage(target);
+      return;
+    }
+
+    if (animating || targetIndex === currentIndex) return;
 
     animating = true;
-    track.style.transform = `translateX(-${targetIndex * 100}%)`;
+    if (track) track.style.transform = `translateX(-${targetIndex * 100}%)`;
     currentIndex = targetIndex;
-
-    navLinks.forEach((link) => {
-      link.classList.toggle("active", link.dataset.page === pageName);
-    });
+    setActiveLink(pageName);
 
     window.setTimeout(() => {
       animating = false;
-      syncViewportHeight();
+      syncPageLayout();
     }, 650);
   };
 
@@ -422,11 +460,63 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 
-  /* Keep the page viewport sized to the visible page so the footer
+  /* While scrolling the stacked mobile pages, keep the menu's active
+     item in sync with the section currently in view. */
+  let activePageFrame = 0;
+
+  const syncActivePage = () => {
+    activePageFrame = 0;
+    if (!mobilePages.matches) return;
+
+    const threshold = 140;
+    let nextIndex = 0;
+
+    pages.forEach((page, index) => {
+      if (page.getBoundingClientRect().top <= threshold) nextIndex = index;
+    });
+
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) {
+      nextIndex = pages.length - 1;
+    }
+
+    if (nextIndex !== currentIndex) {
+      currentIndex = nextIndex;
+      setActiveLink(pages[nextIndex].dataset.page);
+    }
+  };
+
+  window.addEventListener("scroll", () => {
+    if (!activePageFrame) activePageFrame = window.requestAnimationFrame(syncActivePage);
+  }, { passive: true });
+
+  /* Keep the desktop viewport sized to the visible page so the footer
      always sits right below the content (no empty space). */
-  window.addEventListener("resize", syncViewportHeight);
-  window.addEventListener("load", syncViewportHeight);
-  syncViewportHeight();
+  window.addEventListener("resize", syncPageLayout);
+  window.addEventListener("load", syncPageLayout);
+  mobilePages.addEventListener("change", () => {
+    syncPageLayout();
+
+    /* Crossing the breakpoint changes the whole layout; start from a
+       sensible scroll position instead of keeping a stale offset. */
+    const rootStyle = document.documentElement.style;
+    const previousBehavior = rootStyle.scrollBehavior;
+    rootStyle.scrollBehavior = "auto";
+
+    if (mobilePages.matches) {
+      const active = pages[currentIndex];
+      if (active) {
+        const header = document.querySelector(".site-header");
+        const headerOffset = (header ? Math.max(0, header.getBoundingClientRect().bottom) : 0) + 24;
+        const top = active.getBoundingClientRect().top + window.scrollY - headerOffset;
+        window.scrollTo(0, Math.max(0, top));
+      }
+    } else {
+      window.scrollTo(0, 0);
+    }
+
+    rootStyle.scrollBehavior = previousBehavior;
+  });
+  syncPageLayout();
 
   /* --- Mobile navigation --- */
   const navToggle = document.querySelector(".nav-toggle");
