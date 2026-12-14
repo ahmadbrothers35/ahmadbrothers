@@ -389,6 +389,13 @@ html.loader-active body {
   animation-delay: 0.26s;
 }
 
+.nav-link-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
 .nav-link svg {
   width: 17px;
   height: 17px;
@@ -443,6 +450,7 @@ html.loader-active body {
 
 .nav-toggle {
   display: none;
+  position: relative;
   place-items: center;
   width: 42px;
   height: 42px;
@@ -461,17 +469,29 @@ html.loader-active body {
 }
 
 .nav-toggle span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
   display: block;
   width: 20px;
   height: 2px;
-  margin: 3px 0;
+  margin: 0;
   border-radius: 2px;
   background: currentColor;
+  transform: translate(-50%, -50%) translateY(var(--bar-y, 0px));
   transition: transform 0.25s ease, opacity 0.25s ease;
 }
 
+.nav-toggle span:nth-child(1) {
+  --bar-y: -8px;
+}
+
+.nav-toggle span:nth-child(3) {
+  --bar-y: 8px;
+}
+
 .nav-toggle[aria-expanded="true"] span:nth-child(1) {
-  transform: translateY(5px) rotate(45deg);
+  transform: translate(-50%, -50%) rotate(45deg);
 }
 
 .nav-toggle[aria-expanded="true"] span:nth-child(2) {
@@ -479,7 +499,7 @@ html.loader-active body {
 }
 
 .nav-toggle[aria-expanded="true"] span:nth-child(3) {
-  transform: translateY(-5px) rotate(-45deg);
+  transform: translate(-50%, -50%) rotate(-45deg);
 }
 
 @keyframes menu-in {
@@ -695,119 +715,29 @@ html.loader-active body {
   position: absolute;
   inset: 11%;
   border-radius: 50%;
-  background:
-    radial-gradient(circle at 42% 36%, rgba(56, 189, 248, 0.16), transparent 62%),
-    radial-gradient(circle at 58% 64%, rgba(129, 140, 248, 0.12), transparent 66%);
-  box-shadow: 0 18px 40px rgba(0, 6, 16, 0.45);
+  box-shadow: 0 0 80px rgba(56, 189, 248, 0.12);
 }
 
-/* The whole globe turns: a slow idle drift plus the interactive orbit angle. */
-.globe-tilt,
-.globe-drift {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.globe-tilt {
-  transform: rotate(var(--spin));
-  will-change: transform;
-}
-
-.globe-drift {
-  animation: globeDrift 64s linear infinite;
-  will-change: transform;
-}
-
-@keyframes globeDrift {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-/* Desktop: hovering the globe pauses its idle drift as well as the orbit. */
-.hero-globe.is-paused .globe-drift {
-  animation-play-state: paused;
-}
-
-/* Earth map surface */
-.globe-earth {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
+/* The globe itself is painted on a canvas (see script.js): translucent
+   sphere, cyan landmass texture and a rotating lat/long graticule. */
+.globe-canvas {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
   border-radius: 50%;
   pointer-events: none;
-  user-select: none;
-  transform: scale(1.055);
-  filter:
-    saturate(1.06)
-    drop-shadow(0 0 26px rgba(56, 189, 248, 0.16));
 }
 
 /* Thin atmosphere ring hugging the globe */
 .globe-sphere::before {
   content: "";
   position: absolute;
-  inset: -1.2%;
-  z-index: 3;
-  border-radius: 50%;
-  border: 1px solid rgba(125, 211, 252, 0.28);
-  box-shadow:
-    inset 0 0 24px rgba(56, 189, 248, 0.16),
-    0 0 34px rgba(56, 189, 248, 0.16);
-  pointer-events: none;
-}
-
-/* Soft vignette so the bright map sits into the dark page */
-.globe-sphere::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 36% 28%, rgba(255, 255, 255, 0.16), transparent 38%),
-    radial-gradient(circle at 50% 50%, transparent 60%, rgba(3, 8, 18, 0.5) 100%);
-  pointer-events: none;
-}
-
-.globe-svg {
-  position: relative;
+  inset: -1.4%;
   z-index: 2;
-  display: block;
-  width: 100%;
-  height: 100%;
-  overflow: visible;
-}
-
-.globe-nodes {
-  filter: drop-shadow(0 0 6px rgba(56, 189, 248, 0.85));
-}
-
-.globe-nodes circle {
-  fill: var(--accent);
-  opacity: 0.8;
-}
-
-.globe-scan {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  border: 1px solid transparent;
-  border-top-color: rgba(56, 189, 248, 0.6);
-  border-right-color: rgba(56, 189, 248, 0.16);
   border-radius: 50%;
-  filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.25));
+  border: 1px solid rgba(125, 211, 252, 0.2);
+  box-shadow: 0 0 44px rgba(56, 189, 248, 0.14);
   pointer-events: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .globe-drift {
-    animation: none;
-  }
 }
 
 .globe-orbit-ring {
@@ -908,16 +838,20 @@ html.loader-active body {
     flex: 1;
   }
 
-  /* Give the headline a little more room so it can scale up on phones
-     without breaking onto a fourth line. */
+  /* Give the headline a little more room so it can scale up on phones. */
   .page.hero > .container.hero-grid {
     width: min(calc(100% - 24px), var(--container));
   }
 
   .hero h1 {
-    font-size: clamp(29px, 9.2vw, 58px);
+    font-size: clamp(32px, 10.6vw, 64px);
     line-height: 1.16;
     letter-spacing: -2.1px;
+  }
+
+  /* Phones: break "businesses." onto its own line. */
+  .hero-break {
+    display: block;
   }
 
   .hero-grid {
@@ -946,8 +880,8 @@ html.loader-active body {
 
   /* The map is a luminous backdrop here, so fade it behind the copy
      while keeping the globe edge and service nodes readable. */
-  .globe-earth {
-    opacity: 0.34;
+  .hero-globe .globe-canvas {
+    opacity: 0.5;
   }
 
   /* Keep only the glowing service nodes so the labels never sit
@@ -2386,29 +2320,76 @@ html.loader-active body {
     display: none;
     position: absolute;
     top: calc(100% + 8px);
-    left: 36px;
-    right: 36px;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 4px;
+    left: 20px;
+    right: 20px;
+    max-width: 430px;
+    margin-inline: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
     padding: 10px;
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    background: rgba(5, 5, 5, 0.97);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
-    animation: menu-in 0.2s ease both;
+    border: 1px solid rgba(125, 211, 252, 0.16);
+    border-radius: 20px;
+    background: linear-gradient(160deg, rgba(13, 20, 30, 0.97), rgba(5, 8, 12, 0.98));
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow:
+      0 30px 70px rgba(0, 0, 0, 0.6),
+      0 0 40px rgba(56, 189, 248, 0.06),
+      inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    animation: menu-in 0.24s ease both;
+  }
+
+  /* Thin cyan accent line along the top of the menu panel. */
+  .primary-nav::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 20px;
+    right: 20px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(103, 232, 249, 0.55), transparent);
+    pointer-events: none;
   }
 
   .primary-nav.open {
-    display: flex;
+    display: grid;
   }
 
   .primary-nav .nav-link {
-    padding: 11px 14px;
-    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 58px;
+    padding: 10px;
+    border: 1px solid rgba(148, 163, 184, 0.12);
+    border-radius: 14px;
+    background: linear-gradient(150deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.015));
+    font-size: 13px;
+    letter-spacing: -0.1px;
+    text-align: center;
     animation: none;
+    transition:
+      color 0.25s ease,
+      border-color 0.25s ease,
+      background 0.25s ease,
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  .primary-nav .nav-link-icon {
+    width: 34px;
+    height: 34px;
+    border: 1px solid rgba(56, 189, 248, 0.16);
+    border-radius: 10px;
+    background: rgba(56, 189, 248, 0.07);
+    color: var(--accent);
+    transition: border-color 0.25s ease, background 0.25s ease;
+  }
+
+  .primary-nav .nav-link svg {
+    width: 17px;
+    height: 17px;
   }
 
   .primary-nav .nav-link::after {
@@ -2417,35 +2398,62 @@ html.loader-active body {
 
   .primary-nav .nav-link:hover,
   .primary-nav .nav-link.active {
+    color: var(--text);
+    border-color: rgba(56, 189, 248, 0.42);
+    background: linear-gradient(150deg, rgba(56, 189, 248, 0.14), rgba(129, 140, 248, 0.08));
+    transform: translateY(-1px);
+    box-shadow: 0 10px 24px rgba(0, 6, 16, 0.28);
+  }
+
+  .primary-nav .nav-link.active {
     color: var(--accent);
-    background: rgba(56, 189, 248, 0.1);
+  }
+
+  .primary-nav .nav-link:hover .nav-link-icon,
+  .primary-nav .nav-link.active .nav-link-icon {
+    border-color: rgba(103, 232, 249, 0.45);
+    background: rgba(56, 189, 248, 0.14);
+  }
+
+  .primary-nav .nav-link:focus-visible {
+    outline: none;
+    border-color: rgba(103, 232, 249, 0.6);
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.22);
   }
 
   .primary-nav.open .nav-link {
-    animation: menu-link-in 0.35s ease both;
+    animation: menu-link-in 0.35s ease backwards;
   }
 
   .primary-nav.open .nav-link:nth-child(1) {
-    animation-delay: 0.05s;
+    animation-delay: 0.04s;
   }
 
   .primary-nav.open .nav-link:nth-child(2) {
-    animation-delay: 0.1s;
+    animation-delay: 0.08s;
   }
 
   .primary-nav.open .nav-link:nth-child(3) {
-    animation-delay: 0.15s;
+    animation-delay: 0.12s;
   }
 
   .primary-nav.open .nav-link:nth-child(4) {
+    animation-delay: 0.16s;
+  }
+
+  .primary-nav.open .nav-link:nth-child(5) {
     animation-delay: 0.2s;
+  }
+
+  .primary-nav.open .nav-link:nth-child(6) {
+    animation-delay: 0.24s;
   }
 }
 
 @keyframes menu-link-in {
   from {
     opacity: 0;
-    transform: translateX(-14px);
+    transform: translateY(8px) scale(0.985);
   }
 
   to {

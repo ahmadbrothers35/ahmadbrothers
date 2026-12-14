@@ -2,6 +2,304 @@
    Ahmad Brothers — interactions (page-slider navigation)
    ============================================================ */
 
+/* Draws the hero's 3D globe on a canvas: translucent sphere, land
+   outlines and a latitude/longitude graticule. No images. */
+const createGlobeRenderer = (canvas) => {
+  const ctx = canvas.getContext("2d");
+  const land = Array.isArray(window.GLOBE_LAND) ? window.GLOBE_LAND : [];
+  const TILT = (16 * Math.PI) / 180;
+  const DEG = Math.PI / 180;
+
+  let width = 0;
+  let height = 0;
+  let cx = 0;
+  let cy = 0;
+  let radius = 1;
+  let dpr = 1;
+  let dotPattern = null;
+
+  /* A fine dot grid gives the land a printed/tech texture like the
+     reference globe, without drawing thousands of individual dots. */
+  const buildDotPattern = () => {
+    const tile = document.createElement("canvas");
+    const size = 7;
+    tile.width = size;
+    tile.height = size;
+    const tctx = tile.getContext("2d");
+    tctx.fillStyle = "rgba(196, 248, 255, 0.62)";
+    tctx.beginPath();
+    tctx.arc(1.6, 1.6, 0.85, 0, Math.PI * 2);
+    tctx.fill();
+    dotPattern = ctx.createPattern(tile, "repeat");
+  };
+
+  const resize = () => {
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(1, rect.width);
+    const h = Math.max(1, rect.height);
+    // Cap the backing store: the globe is soft line art, so 1.5x is
+    // crisp enough while keeping the per-frame repaint cheap.
+    const ratio = Math.min(1.5, window.devicePixelRatio || 1);
+
+    if (w === width && h === height && ratio === dpr) return;
+
+    width = w;
+    height = h;
+    dpr = ratio;
+    canvas.width = Math.round(w * ratio);
+    canvas.height = Math.round(h * ratio);
+    cx = w / 2;
+    cy = h / 2;
+    radius = Math.min(w, h) / 2 - 1.5;
+    if (!dotPattern) buildDotPattern();
+  };
+
+  /* Orthographic projection with a small axial tilt. Returns unit-sphere
+     coordinates where z points at the viewer. */
+  const project = (lonDeg, latDeg, spin) => {
+    const lon = lonDeg * DEG + spin;
+    const lat = latDeg * DEG;
+    const cosLat = Math.cos(lat);
+    const x = cosLat * Math.sin(lon);
+    const z0 = cosLat * Math.cos(lon);
+    const y0 = Math.sin(lat);
+    const cosTilt = Math.cos(TILT);
+    const sinTilt = Math.sin(TILT);
+
+    return {
+      x,
+      y: y0 * cosTilt - z0 * sinTilt,
+      z: y0 * sinTilt + z0 * cosTilt
+    };
+  };
+
+  /* Clip a projected polygon against the visible hemisphere (z >= 0). */
+  const clipFront = (points) => {
+    const out = [];
+
+    for (let i = 0; i < points.length; i++) {
+      const a = points[i];
+      const b = points[(i + 1) % points.length];
+      const aIn = a.z >= 0;
+      const bIn = b.z >= 0;
+
+      if (aIn) out.push(a);
+      if (aIn !== bIn) {
+        const t = a.z / (a.z - b.z);
+        out.push({
+          x: a.x + (b.x - a.x) * t,
+          y: a.y + (b.y - a.y) * t,
+          z: 0
+        });
+      }
+    }
+
+    return out;
+  };
+
+  const strokeGraticule = (spin) => {
+    ctx.beginPath();
+
+    // Parallels
+    for (let lat = -75; lat <= 75; lat += 15) {
+      let started = false;
+      for (let lon = 0; lon <= 360; lon += 2) {
+        const p = project(lon, lat, spin);
+        if (p.z < 0) {
+          started = false;
+          continue;
+        }
+        const x = cx + radius * p.x;
+        const y = cy - radius * p.y;
+        if (started) ctx.lineTo(x, y);
+        else {
+          ctx.moveTo(x, y);
+          started = true;
+        }
+      }
+    }
+
+    // Meridians
+    for (let lon = 0; lon < 360; lon += 15) {
+      let started = false;
+      for (let lat = -90; lat <= 90; lat += 2) {
+        const p = project(lon, lat, spin);
+        if (p.z < 0) {
+          started = false;
+          continue;
+        }
+        const x = cx + radius * p.x;
+        const y = cy - radius * p.y;
+        if (started) ctx.lineTo(x, y);
+        else {
+          ctx.moveTo(x, y);
+          started = true;
+        }
+      }
+    }
+
+    ctx.strokeStyle = "rgba(148, 226, 255, 0.2)";
+    ctx.lineWidth = 0.7;
+    ctx.stroke();
+
+    // Brighter equator and prime meridian.
+    ctx.beginPath();
+
+    let started = false;
+    for (let lon = 0; lon <= 360; lon += 2) {
+      const p = project(lon, 0, spin);
+      if (p.z < 0) {
+        started = false;
+        continue;
+      }
+      const x = cx + radius * p.x;
+      const y = cy - radius * p.y;
+      if (started) ctx.lineTo(x, y);
+      else {
+        ctx.moveTo(x, y);
+        started = true;
+      }
+    }
+
+    started = false;
+    for (let lat = -90; lat <= 90; lat += 2) {
+      const p = project(0, lat, spin);
+      if (p.z < 0) {
+        started = false;
+        continue;
+      }
+      const x = cx + radius * p.x;
+      const y = cy - radius * p.y;
+      if (started) ctx.lineTo(x, y);
+      else {
+        ctx.moveTo(x, y);
+        started = true;
+      }
+    }
+
+    ctx.strokeStyle = "rgba(186, 245, 255, 0.32)";
+    ctx.lineWidth = 0.9;
+    ctx.stroke();
+  };
+
+  const drawLand = (spin) => {
+    const path = new Path2D();
+
+    for (const ring of land) {
+      const projected = ring.map(([lon, lat]) => project(lon, lat, spin));
+      const visible = clipFront(projected);
+      if (visible.length < 3) continue;
+
+      path.moveTo(cx + radius * visible[0].x, cy - radius * visible[0].y);
+      for (let i = 1; i < visible.length; i++) {
+        path.lineTo(cx + radius * visible[i].x, cy - radius * visible[i].y);
+      }
+      path.closePath();
+    }
+
+    const fill = ctx.createRadialGradient(
+      cx - radius * 0.35,
+      cy - radius * 0.4,
+      radius * 0.1,
+      cx,
+      cy,
+      radius * 1.1
+    );
+    fill.addColorStop(0, "rgba(153, 246, 255, 0.52)");
+    fill.addColorStop(0.55, "rgba(34, 211, 238, 0.42)");
+    fill.addColorStop(1, "rgba(8, 145, 178, 0.38)");
+
+    ctx.fillStyle = fill;
+    ctx.fill(path);
+
+    if (dotPattern) {
+      ctx.save();
+      ctx.clip(path);
+      ctx.globalAlpha = 0.38;
+      ctx.fillStyle = dotPattern;
+      ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
+      ctx.restore();
+    }
+
+    return path;
+  };
+
+  const draw = (spinDeg) => {
+    resize();
+
+    const spin = spinDeg * DEG;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, width, height);
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+    ctx.clip();
+
+    // Deep tinted sphere so the globe reads against the dark page.
+    const body = ctx.createRadialGradient(
+      cx - radius * 0.33,
+      cy - radius * 0.36,
+      radius * 0.08,
+      cx,
+      cy,
+      radius
+    );
+    body.addColorStop(0, "rgba(103, 232, 249, 0.14)");
+    body.addColorStop(0.45, "rgba(32, 148, 190, 0.1)");
+    body.addColorStop(0.78, "rgba(8, 55, 83, 0.12)");
+    body.addColorStop(1, "rgba(2, 10, 22, 0.18)");
+    ctx.fillStyle = body;
+    ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
+
+    const landPath = drawLand(spin);
+    strokeGraticule(spin);
+
+    if (landPath) {
+      ctx.strokeStyle = "rgba(204, 250, 255, 0.5)";
+      ctx.lineWidth = 0.85;
+      ctx.stroke(landPath);
+    }
+
+    // Light from the top-left plus a dark rim for volume.
+    const shade = ctx.createRadialGradient(
+      cx - radius * 0.32,
+      cy - radius * 0.38,
+      radius * 0.18,
+      cx,
+      cy,
+      radius * 1.02
+    );
+    shade.addColorStop(0, "rgba(204, 250, 255, 0.07)");
+    shade.addColorStop(0.38, "rgba(56, 189, 248, 0.01)");
+    shade.addColorStop(0.74, "rgba(2, 8, 20, 0.04)");
+    shade.addColorStop(1, "rgba(1, 5, 14, 0.46)");
+    ctx.fillStyle = shade;
+    ctx.fillRect(cx - radius, cy - radius, radius * 2, radius * 2);
+
+    ctx.restore();
+
+    // Glowing outer rim.
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius - 0.6, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(103, 232, 249, 0.55)";
+    ctx.lineWidth = 1.2;
+    ctx.shadowColor = "rgba(56, 189, 248, 0.6)";
+    ctx.shadowBlur = 16;
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+
+    // Crisp highlight along the top-left edge.
+    ctx.beginPath();
+    ctx.arc(cx, cy, radius - 2, Math.PI * 1.02, Math.PI * 1.62);
+    ctx.strokeStyle = "rgba(224, 252, 255, 0.5)";
+    ctx.lineWidth = 2.2;
+    ctx.stroke();
+  };
+
+  return draw;
+};
+
 document.addEventListener("DOMContentLoaded", () => {
   /* --- Start / loading animation --- */
   const siteLoader = document.getElementById("site-loader");
@@ -262,6 +560,8 @@ document.addEventListener("DOMContentLoaded", () => {
     const globeHover = window.matchMedia("(hover: hover) and (pointer: fine) and (min-width: 900px)");
     const globeTilt = window.matchMedia("(max-width: 899px), (hover: none) and (pointer: coarse)");
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const globeCanvas = globe.querySelector("[data-globe-canvas]");
+    const paintGlobe = globeCanvas ? createGlobeRenderer(globeCanvas) : null;
 
     let spin = -12;
     let autoSpeed = 0;
@@ -269,6 +569,8 @@ document.addEventListener("DOMContentLoaded", () => {
     let velocity = 0;
     let rafId = 0;
     let lastFrame = 0;
+    let paintedSpin = null;
+    let globeVisible = true;
 
     /* Phones and tablets: orbit follows the left/right tilt of the device. */
     const TILT_CENTER_RANGE = 36; // degrees of tilt that reach the edge
@@ -280,7 +582,38 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const applySpin = () => {
       globe.style.setProperty("--spin", `${spin.toFixed(2)}deg`);
+
+      if (!paintGlobe || !globeVisible) return;
+      if (paintedSpin !== null && Math.abs(spin - paintedSpin) < 0.05) return;
+      paintedSpin = spin;
+      paintGlobe(spin);
     };
+
+    /* Skip canvas redraws while the home page is slid out of view. */
+    if (paintGlobe && "IntersectionObserver" in window) {
+      const visibility = new IntersectionObserver((entries) => {
+        globeVisible = Boolean(entries[0] && entries[0].isIntersecting);
+        if (!globeVisible) return;
+
+        paintedSpin = null;
+        applySpin();
+      });
+
+      visibility.observe(globe);
+    }
+
+    /* Redraw when the responsive globe size changes. */
+    if (paintGlobe) {
+      const repaint = () => {
+        paintedSpin = null;
+        applySpin();
+      };
+
+      if ("ResizeObserver" in window) {
+        new ResizeObserver(repaint).observe(globeCanvas);
+      }
+      window.addEventListener("resize", repaint);
+    }
 
     const frame = (now) => {
       const dt = Math.min(0.05, Math.max(0.001, (now - lastFrame) / 1000));
